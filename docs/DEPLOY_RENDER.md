@@ -31,8 +31,9 @@ After code pushes, confirm **Manual Deploy** if the service lags auto-deploy (Op
 
 1. Smoke test:
    - `https://<your-host>/health` → `{"status":"ok"}` (`artifact_exists: true`)
-   - `GET /v1/threshold-grid` → `"count": 6`
-   - `/` → slider updates KPIs (badge: **Live · 6 thresholds**)
+   - `GET /v1/threshold-grid` → `"count": 6`; `selection_cutoff_date` present when export is v2+
+   - `GET /v1/holdout` → `holdout_final_month` with `strategy` + `passive`
+   - `/` → hero **v2.0**; slider or typed τ updates **preview** KPIs (badge: **Live · 6 thresholds**); hold-out panel fixed vs committed τ
    - Desk **Update simulation** twice (e.g. 0.55 and 0.60) → **Ops → Grafana** shows non-zero Simulations
    - `/v1/meta` → JSON metadata
 2. **`main` push** triggers rebuild; wait until **Live**, then hard-refresh the desk if static assets look stale.

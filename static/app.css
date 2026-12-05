@@ -142,8 +142,17 @@ body {
 .hero h1 {
   font-size: 1.85rem;
   font-weight: 600;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.15rem;
   letter-spacing: -0.02em;
+}
+
+.product-version {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.06em;
 }
 
 .hero .tagline {
@@ -244,6 +253,18 @@ input[type="text"] {
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.85rem;
+}
+
+.threshold-row input[type="range"] {
+  width: auto;
+}
+
+.threshold-row .threshold-exact {
+  width: 4.75rem;
+  max-width: 4.75rem;
+  flex: 0 0 4.75rem;
+  padding: 0.35rem 0.45rem;
+  background: var(--surface);
 }
 
 input[type="number"]:focus,

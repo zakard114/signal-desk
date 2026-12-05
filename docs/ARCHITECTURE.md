@@ -4,21 +4,21 @@ Summary infographic and request path also appear on the [repository README](../R
 
 ![Live path — Browser → FastAPI → artifacts/latest.json](images/architecture/live-path-infographic-v1.jpg)
 
-**Live path:** Browser (`static/`) → Render FastAPI → `artifacts/latest.json` · Ops → `GET /ops/board` on the same process.  
-**Offline (E: only):** ZoomCamp [`SMA/Project`](https://github.com/zakard114/ZoomCamp/tree/main/SMA/Project) parquet → `ops/export_artifacts.py` → `latest.json`.
+**Live path:** Browser (`static/`, Desk **v2.0**) → Render FastAPI → `artifacts/latest.json` (threshold grid + `holdout_final_month`) · Ops → `GET /ops/board` on the same process.  
+**Offline (E: only):** `pipeline/` parquet → `ops/export_artifacts.py` → `latest.json` (see [PIPELINE.md](PIPELINE.md)).
 
 **Not in cloud:** parquet, training, re-fit on each request.
 
 ```mermaid
 flowchart TD
     User["User / Reviewer"] --> Browser["Browser<br/>static/index.html + app.js"]
-    Browser --> Desk["Signal Desk<br/>threshold · Update simulation · KPIs · signals"]
+    Browser --> Desk["Signal Desk v2<br/>τ preview · hold-out · Update simulation"]
     Browser --> Ops["Ops overlay<br/>Inspector · Log · API · Grafana tab"]
     Desk --> API["FastAPI app/main.py<br/>GET /v1/*"]
     Ops --> Board["GET /ops/board<br/>app/audit.board_payload()"]
-    API --> Artifact[("artifacts/latest.json<br/>threshold grid 0.55–0.60 · baked in Docker")]
+    API --> Artifact[("artifacts/latest.json<br/>grid 0.55–0.60 · holdout_final_month · baked in Docker")]
     Board --> API
-    Export["Offline (E: only)<br/>SMA/Project parquet → export_artifacts.py"] -.-> Artifact
+    Export["Offline (E: only)<br/>pipeline parquet → export_artifacts.py"] -.-> Artifact
     Render["Render web service<br/>signal-desk-c3dx.onrender.com"] --> API
 
     linkStyle default stroke:#d4a24c,stroke-width:1.5px
@@ -38,7 +38,7 @@ flowchart TD
 
 ```text
 Browser → FastAPI → artifacts/latest.json
-Desk: /v1/simulation, /v1/signals/latest
+Desk: /v1/simulation, /v1/signals/latest, /v1/holdout
 Ops: /ops/board (in-app Grafana tab)
 ```
 

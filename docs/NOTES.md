@@ -13,6 +13,13 @@ Replace example `cd …` paths with your own clone root. Relative paths (`app/`,
 
 ## Changelog
 
+**2026-12 — Desk v2.0: hold-out export + typed τ**
+
+- `artifacts/latest.json`: `selection_cutoff_date`, `holdout_final_month` (strategy + passive on final calendar month of test).
+- Full-test **threshold grid** (0.55–0.60) still drives **preview** KPIs/signals; export documents scope (`threshold_grid_scope`).
+- UI: `#holdout-panel`, `GET /v1/holdout`, `#threshold-exact` synced with slider, hero **v2.0**, `#sim-scope-hint`.
+- Screenshot pack: **v1 PNG baseline** + README/PREVIEW tables document **5b** and typed τ until re-capture.
+
 **2026-11 — desk preview vs system commit**
 
 - Dragging threshold, notional, or fee **previews** KPIs and **Latest signals** from `GET /v1/threshold-grid` (including per-cutoff `latest_signals` when the artifact includes them).
@@ -24,7 +31,8 @@ Replace example `cd …` paths with your own clone root. Relative paths (`app/`,
 - **Frozen artifact vs live training on Render:** cloud stays fast and cheap; numbers age until you re-export and redeploy. Trade-off: no “train once per visitor.”
 - **Preview on drag vs Update commit:** avoids flooding audit logs and makes Ops meaningful only after an explicit commit. Trade-off: users must click Update to refresh Grafana simulation counters.
 - **In-app Grafana tab vs hosted Grafana:** one Docker service, dashboard fed by in-process audit (`/ops/board`). Trade-off: not a full Grafana deployment with external datasources.
-- **Six-point threshold grid only:** slider snaps to nearest artifact row; between-grid drags look flat until the nearest cutoff changes. Trade-off: simpler demo — use **0.55 vs 0.60** for obvious deltas.
+- **Six-point threshold grid only:** slider/typed τ snaps to nearest artifact row; between-grid moves look flat until the nearest cutoff changes. Trade-off: simpler demo — use **0.55 vs 0.60** for obvious deltas.
+- **Hold-out vs preview split:** final-month metrics stay on committed τ in JSON; trade-off: honest hold-out without re-fitting on each drag.
 - **Ticker filter client-side:** filters **Latest signals** only; KPIs and Ops unchanged. Trade-off: filter does not call the API.
 
 ## Artifact-backed demos

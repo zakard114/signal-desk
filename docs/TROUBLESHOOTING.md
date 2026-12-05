@@ -8,6 +8,22 @@
 
 **Fix:** Check `GET /health` → `artifact_exists: true`. On Render, cold-start 30–60s then retry. Locally run uvicorn from repo root with `artifacts/latest.json` present.
 
+## Typed threshold (#threshold-exact) missing or squashed
+
+**Symptom:** Only the slider shows; no number field beside it, or the field is full-width and breaks layout.
+
+**Cause:** Stale `app.css` — global `input[type="number"] { width: 100% }` overwrote `.threshold-exact` on older deploys.
+
+**Fix:** Hard refresh with cache bust (`?v=20261205-threshold-input` or latest `static/index.html` query). Confirm hero **v2.0**. Pull `main` and check `.threshold-row .threshold-exact` has fixed width in `static/app.css`.
+
+## Hold-out panel does not change when dragging τ
+
+**Symptom:** KPI row above updates; held-out block stays the same.
+
+**Cause:** **Expected.** Hold-out is **committed τ** only (`GET /v1/holdout`), not the slider preview grid.
+
+**Fix:** None for preview — use **Update simulation** for Ops/history; re-export and redeploy artifact to change baked hold-out numbers in JSON.
+
 ## UI slider does not change KPI numbers
 
 **Symptom:** Threshold moves but CAGR / trades stay fixed.

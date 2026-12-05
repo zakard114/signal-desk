@@ -13,7 +13,7 @@ Signal Desk uses an **in-app Ops overlay** on one host: Inspector, Log, API, and
 |-----|----------------|
 | **Inspector** | Last simulation: mode (LIVE/MOCK), health, threshold, pred column, CAGR, trades, P&L, signal count, artifact meta. Panel title uses default text color; **Mode** green LIVE / amber MOCK; **Health** ok vs bad; **CAGR** saffron. |
 | **Log** | Title **Session log**; API calls; **status column only** green (2xx) or red (4xx+). |
-| **API** | Title **HTTP routes**; **Try** (desk threshold); sample URLs; `/docs` link. |
+| **API** | Title **HTTP routes**; **Try** (desk threshold on sim routes); **`GET /v1/holdout`** (committed hold-out block); sample URLs; `/docs` link. |
 | **Grafana** | **`GET /ops/board`**: 3-col **rps · error ratio · P95** (sea / risk / saffron), **histogram + status**, audit. CAGR on Inspector only. `?v=` cache bust. |
 
 ## Backend: audit + board
