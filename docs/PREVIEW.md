@@ -2,7 +2,7 @@
 
 **Status:** Folded into root [README](../README.md) (hero, architecture infographic, desk + Ops). This file is the extended gallery and annotation notes.  
 **Desk UI:** **v1.01** (hold-out panel, typed τ, `GET /v1/holdout`).  
-**Pixel captures below:** mostly **capture v1** (2026-11-19) unless noted — tables include **v1.01** rows for live UI and the next re-capture.
+**Pixel captures:** desk gallery **capture v1.01** (2026-12-05); Ops tab PNGs unchanged unless re-shot.
 
 ---
 
@@ -60,24 +60,24 @@ Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out
 
 ### Desk (numbered)
 
-![Desk — annotated callouts (v1 pixel baseline)](./images/desk/desk-annotated.png)
+![Desk — annotated callouts (capture v1.01)](./images/desk/desk-annotated.png)
 
-> **Image baseline capture v1** (slider only, no hold-out panel, no version badge). **Live v1.01** adds typed τ, scope hint, hold-out panel, and **v1.01** beside the title. Table rows **5b** and sub-fields under **2** describe v1.01 until you re-capture.
+> **capture v1.01** (2026-12-05). Legacy **capture v1** (2026-11): slider only, no hold-out.
 
 | # | UI element | What it does |
 |---|------------|--------------|
-| 1 | Hero **v1.01** + run-meta | Desk UI version badge (live); artifact `strategy` / `generated_at` |
+| 1 | Hero **v1.01** + run-meta | Title + **v1.01** badge; artifact `strategy` / `generated_at` |
 | 2 | Probability threshold | Slider + **#threshold-exact**; **0.55–0.60** grid; preview snaps to nearest exported row |
-| 3 | Notional / fee | Scale preview P&L and capital |
+| 3 | Trade size (USD) | Preview P&L scaling (+ fee in column) |
 | 3b | Ticker filter | Filters **Latest signals** rows only (no Ops/API) |
 | 4 | Update simulation / Reset | API commit; appends **Recent runs** |
-| 5 | Preview scope + KPIs | `#sim-scope-hint` + `#kpis` — **full test** window only |
-| 5b | Held-out final month | **v1.01** — `#holdout-panel`; committed τ vs passive; cutoff dates in `#holdout-meta` |
+| 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **full test** window only |
+| 5b | Held-out final month | `#holdout-panel` — **6 tiles**, committed τ vs passive; dates in `#holdout-meta` |
 | 6 | Recent runs | Last runs in this session (up to 8) |
 | 7 | Latest signals | Rows for active (preview) threshold |
 | 8 | Ops | Inspector · Log · API · Grafana |
 
-Plain capture (no numbers): [desk-after-update.png](./images/desk/desk-after-update.png) — **v1**; replace after v1.01 screencapture.
+Plain capture (no numbers): [desk-after-update.png](./images/desk/desk-after-update.png) — **capture v1.01**.
 
 Callouts: **thin red neon ring (1px)**, **red digit**, centred with `anchor="mm"` — no fill, no white double stroke.
 

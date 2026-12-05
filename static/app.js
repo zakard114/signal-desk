@@ -765,16 +765,14 @@ function renderHoldoutPanel() {
       : h.strategy_beat_passive_cagr
         ? "Yes"
         : "No";
-  metaEl.textContent = `Committed τ ${thr} · selection cutoff ${h.selection_cutoff_date || "—"} · hold-out ${h.holdout_start_date || "—"} → ${h.holdout_end_date || "—"} · beats passive (CAGR): ${beat}`;
+  metaEl.textContent = `Committed τ ${thr} · selection cutoff ${h.selection_cutoff_date || "—"} · hold-out ${h.holdout_start_date || "—"} → ${h.holdout_end_date || "—"}`;
   const cards = [
     ["Strategy CAGR", fmtNum(strat.cagr_approx, 3), "kpi-cagr"],
     ["Strategy P&L", fmtNum(strat.net_pnl_usd, 1), pnlValueClass(strat.net_pnl_usd)],
-    ["Strategy trades", fmtNum(strat.test_trades, 0), ""],
-    ["Strategy capital", fmtNum(strat.assumed_capital_usd, 0), ""],
     ["Passive CAGR", fmtNum(pass.cagr_approx, 3), "kpi-cagr"],
     ["Passive P&L", fmtNum(pass.net_pnl_usd, 1), pnlValueClass(pass.net_pnl_usd)],
-    ["Passive trades", fmtNum(pass.test_trades, 0), ""],
-    ["Passive capital", fmtNum(pass.assumed_capital_usd, 0), ""],
+    ["Beats passive (CAGR)", beat, ""],
+    ["Hold-out trades", fmtNum(strat.test_trades, 0), ""],
   ];
   kpiEl.innerHTML = cards
     .map(

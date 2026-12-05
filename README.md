@@ -194,24 +194,24 @@ render.yaml          # Blueprint (service signal-desk)
 Live desk on Render (UI **v1.01**) — threshold slider + numeric τ, hold-out panel, **Update simulation**, Recent runs.  
 https://signal-desk-c3dx.onrender.com
 
-![Desk — numbered callouts (screenshot baseline v1 layout)](docs/images/desk/desk-annotated.png)
+![Desk — numbered callouts (capture v1.01, 2026-12-05)](docs/images/desk/desk-annotated.png)
 
-> Screenshot above is **capture v1** (slider only, no hold-out panel). Current live UI (**v1.01**) adds typed threshold, held-out panel, and version badge beside the title until gallery images are re-captured.
+> Gallery **capture v1.01** (local desk @ artifact, 2026-12-05). Older **capture v1** (2026-11) was slider-only with no hold-out panel.
 
 | # | UI element | What it does |
 |---|------------|--------------|
-| 1 | Hero **v1.01** + run-meta | Desk UI version badge, artifact strategy column, `generated_at` |
+| 1 | Hero **v1.01** + run-meta | Title with **v1.01** badge beside text; `pred_rf_*` + `generated_at`; **Live · N thresholds** |
 | 2 | Probability threshold | Slider + **typed τ** (`#threshold-exact`); **0.55–0.60** grid preview snaps to nearest row |
-| 3 | Notional / fee | Scale preview P&L and capital |
+| 3 | Trade size (USD) | Scales preview P&L/capital (with fee field in the same column) |
 | 3b | Ticker filter | **Latest signals** rows only (no Ops/API change) |
 | 4 | Update simulation / Reset | Commits threshold; appends **Recent runs** |
-| 5 | Preview scope + KPIs | `#sim-scope-hint` (full test); top KPI row updates with slider (not hold-out) |
-| 5b | Held-out final month | **v1.01+** — committed τ vs passive; **does not** follow slider (see live UI or re-capture) |
+| 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **full test** window; does not move hold-out |
+| 5b | Held-out final month | **Six tiles**: strategy vs passive CAGR/P&L, beats passive, hold-out trades — **committed τ only** |
 | 6 | Recent runs | Last runs in this browser session (up to 8) |
-| 7 | Latest signals | Signal rows for the active threshold |
+| 7 | Latest signals | Signal rows for the active (preview) threshold |
 | 8 | Ops | Inspector · Log · API · Grafana in the same window |
 
-**Annotated PNG (v1 capture):** markers **1–8** match the image; rows **5b** and typed τ (**#2** sub-field) are documented for **live v1.01** — re-capture then update [`marker_coords.json`](docs/images/desk/marker_coords.json) and run `ops/annotate_desk_preview.py`.
+Markers **1–8** and **5b** match [`marker_coords.json`](docs/images/desk/marker_coords.json). Regenerate: capture `desk-after-update.png` → edit coords → `ops/annotate_desk_preview.py`.
 
 Plain capture: [`docs/images/desk/desk-after-update.png`](docs/images/desk/desk-after-update.png). Extended gallery: [`docs/PREVIEW.md`](docs/PREVIEW.md).
 
