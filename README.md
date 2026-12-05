@@ -194,7 +194,7 @@ render.yaml          # Blueprint (service signal-desk)
 Live desk on Render (UI **v1.01**) — threshold slider + numeric τ, hold-out panel, **Update simulation**, Recent runs.  
 https://signal-desk-c3dx.onrender.com
 
-![Desk — numbered callouts (capture v1.01, manual 2026-12-06)](docs/images/desk/desk-annotated.png?v=20261206-down20)
+![Desk — numbered callouts (capture v1.01, callouts fd54580)](docs/images/desk/desk-gallery-v101.png)
 
 > Gallery **capture v1.01** (manual desk screenshot **1360×1087**, 2026-12-06). Numbered callouts **1–7** and **5b** only — **Recent runs** (session list after **Update simulation**) is not in this frame. Older **capture v1** (2026-11) was slider-only with no hold-out panel.
 
@@ -212,7 +212,7 @@ https://signal-desk-c3dx.onrender.com
 
 Markers **1–7** and **5b** match [`marker_coords.json`](docs/images/desk/marker_coords.json). Regenerate: capture `desk-after-update.png` → edit coords → `ops/annotate_desk_preview.py`.
 
-Plain capture: [`docs/images/desk/desk-after-update.png`](docs/images/desk/desk-after-update.png). Extended gallery: [`docs/PREVIEW.md`](docs/PREVIEW.md).
+Plain capture: [`docs/images/desk/desk-after-update.png`](docs/images/desk/desk-after-update.png). Annotated (README): [`desk-gallery-v101.png`](docs/images/desk/desk-gallery-v101.png) · regenerate via `desk-annotated.png`. Extended gallery: [`docs/PREVIEW.md`](docs/PREVIEW.md).
 
 ### Ops overlay (Inspector · Log · API · Grafana)
 
