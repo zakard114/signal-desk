@@ -1,17 +1,17 @@
 {
   "source_capture": "1360x1087",
   "coord_mode": "viewport_px",
-  "capture_baseline": "v1.01 (2026-12-06) — gallery 1–7 + 5b; DOM centers @ 1360×1087",
-  "note": "dom_x/dom_y = viewport pixels (manual PNG same size). #7 = left of Ops button (label visible). #5 = first preview KPI tile.",
+  "capture_baseline": "v1.01 (2026-12-06) — tuned to manual PNG (not live DOM)",
+  "note": "Manual nudge on desk-after-update.png: #1 fixed; #2–#6,5b +30px up; #7 +22px down vs prior.",
   "markers": [
     { "label": "1", "dom_x": 380, "dom_y": 92, "target": "Hero Signal Desk + v1.01 badge + run-meta band" },
-    { "label": "2", "dom_x": 310, "dom_y": 382, "target": "Probability threshold (.threshold-row)" },
-    { "label": "3", "dom_x": 310, "dom_y": 549, "target": "Trade size #notional" },
-    { "label": "3b", "dom_x": 310, "dom_y": 712, "target": "Ticker filter #ticker-filter", "small": true },
-    { "label": "4", "dom_x": 245, "dom_y": 785, "target": "Update simulation #btn-run" },
-    { "label": "5", "dom_x": 593, "dom_y": 437, "target": "Preview KPIs #kpis (first tile)" },
-    { "label": "5b", "dom_x": 850, "dom_y": 615, "target": "Held-out final month #holdout-panel" },
-    { "label": "6", "dom_x": 850, "dom_y": 893, "target": "Latest signals table (first row)" },
-    { "label": "7", "dom_x": 1290, "dom_y": 40, "target": "Ops #open-ops (beside label, not on text)" }
+    { "label": "2", "dom_x": 310, "dom_y": 352, "target": "Probability threshold (.threshold-row)" },
+    { "label": "3", "dom_x": 310, "dom_y": 519, "target": "Trade size #notional" },
+    { "label": "3b", "dom_x": 310, "dom_y": 682, "target": "Ticker filter #ticker-filter", "small": true },
+    { "label": "4", "dom_x": 245, "dom_y": 755, "target": "Update simulation #btn-run" },
+    { "label": "5", "dom_x": 593, "dom_y": 407, "target": "Preview KPIs #kpis (first tile)" },
+    { "label": "5b", "dom_x": 850, "dom_y": 585, "target": "Held-out final month #holdout-panel" },
+    { "label": "6", "dom_x": 850, "dom_y": 863, "target": "Latest signals table (first row)" },
+    { "label": "7", "dom_x": 1290, "dom_y": 62, "target": "Ops #open-ops (beside label, not on text)" }
   ]
 }
