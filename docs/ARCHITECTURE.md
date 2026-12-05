@@ -4,7 +4,7 @@ Summary infographic and request path also appear on the [repository README](../R
 
 ![Live path — Browser → FastAPI → artifacts/latest.json](images/architecture/live-path-infographic-v1.jpg)
 
-**Live path:** Browser (`static/`, Desk **v2.0**) → Render FastAPI → `artifacts/latest.json` (threshold grid + `holdout_final_month`) · Ops → `GET /ops/board` on the same process.  
+**Live path:** Browser (`static/`, Desk **v1.10**) → Render FastAPI → `artifacts/latest.json` (threshold grid + `holdout_final_month`) · Ops → `GET /ops/board` on the same process.  
 **Offline (E: only):** `pipeline/` parquet → `ops/export_artifacts.py` → `latest.json` (see [PIPELINE.md](PIPELINE.md)).
 
 **Not in cloud:** parquet, training, re-fit on each request.
@@ -12,7 +12,7 @@ Summary infographic and request path also appear on the [repository README](../R
 ```mermaid
 flowchart TD
     User["User / Reviewer"] --> Browser["Browser<br/>static/index.html + app.js"]
-    Browser --> Desk["Signal Desk v2<br/>τ preview · hold-out · Update simulation"]
+    Browser --> Desk["Signal Desk v1.10<br/>τ preview · hold-out · Update simulation"]
     Browser --> Ops["Ops overlay<br/>Inspector · Log · API · Grafana tab"]
     Desk --> API["FastAPI app/main.py<br/>GET /v1/*"]
     Ops --> Board["GET /ops/board<br/>app/audit.board_payload()"]

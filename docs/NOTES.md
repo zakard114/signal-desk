@@ -13,11 +13,11 @@ Replace example `cd …` paths with your own clone root. Relative paths (`app/`,
 
 ## Changelog
 
-**2026-12 — Desk v2.0: hold-out export + typed τ**
+**2026-12 — Desk v1.10: hold-out export + typed τ**
 
 - `artifacts/latest.json`: `selection_cutoff_date`, `holdout_final_month` (strategy + passive on final calendar month of test).
 - Full-test **threshold grid** (0.55–0.60) still drives **preview** KPIs/signals; export documents scope (`threshold_grid_scope`).
-- UI: `#holdout-panel`, `GET /v1/holdout`, `#threshold-exact` synced with slider, hero **v2.0**, `#sim-scope-hint`.
+- UI: `#holdout-panel`, `GET /v1/holdout`, `#threshold-exact` synced with slider, hero **v1.10**, `#sim-scope-hint`.
 - Screenshot pack: **v1 PNG baseline** + README/PREVIEW tables document **5b** and typed τ until re-capture.
 
 **2026-11 — desk preview vs system commit**

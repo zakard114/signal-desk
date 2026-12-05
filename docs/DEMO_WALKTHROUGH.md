@@ -2,7 +2,7 @@
 
 Live: https://signal-desk-c3dx.onrender.com
 
-Confirm the header badge reads **`Live · 6 thresholds`** and the hero shows **v2.0**. If it says **UI preview (mock)**, the API/artifact is unavailable — fix with [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+Confirm the header badge reads **`Live · 6 thresholds`** and the hero shows **v1.10** beside the title. If it says **UI preview (mock)**, the API/artifact is unavailable — fix with [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## 1. Threshold (largest KPI swing)
 
@@ -16,9 +16,9 @@ The artifact stores **six cutoffs only**: **0.55, 0.56, 0.57, 0.58, 0.59, 0.60**
 
 **Steps:** drag **0.55 → 0.60** or type in **#threshold-exact** (same snap-to-grid preview) — top KPIs and **Latest signals** preview on the desk; the **held-out final month** panel stays on **committed** τ until you **Update simulation**. Red hint under the button: *Update simulation applies changes.* Click **Update** to apply to the system (Ops, Recent runs). Each commit appends one **Recent runs** line. Trades should drop sharply; watch the signals table row count too.
 
-## 1b. Held-out final month (v2 — does not follow slider)
+## 1b. Held-out final month (v1.10 — does not follow slider)
 
-After export v2+, `#holdout-panel` shows strategy vs **passive** on the **last calendar month** of the test window only. `selection_cutoff_date` and window bounds appear in `#holdout-meta` (from `GET /v1/holdout`). Dragging τ changes **preview KPIs (5)** only — not this block. **Update simulation** sets the new committed τ for session history/Ops; artifact hold-out numbers are fixed until re-export.
+After hold-out export, `#holdout-panel` shows strategy vs **passive** on the **last calendar month** of the test window only. `selection_cutoff_date` and window bounds appear in `#holdout-meta` (from `GET /v1/holdout`). Dragging τ changes **preview KPIs (5)** only — not this block. **Update simulation** sets the new committed τ for session history/Ops; artifact hold-out numbers are fixed until re-export.
 
 ## 2. Trade size (USD)
 
@@ -53,7 +53,7 @@ Substring filter on the **Latest signals** table only (client-side). Does not ch
 
 ```text
 GET /health
-GET /v1/threshold-grid          → "count": 6, selection_cutoff_date (v2+)
+GET /v1/threshold-grid          → "count": 6, selection_cutoff_date (hold-out export)
 GET /v1/holdout                 → holdout_final_month.strategy + .passive
 GET /v1/simulation?threshold=0.60
 GET /ops/board
