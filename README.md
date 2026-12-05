@@ -194,7 +194,7 @@ render.yaml          # Blueprint (service signal-desk)
 Live desk on Render (UI **v1.01**) — threshold slider + numeric τ, hold-out panel, **Update simulation**, Recent runs.  
 https://signal-desk-c3dx.onrender.com
 
-![Desk — numbered callouts (capture v1.01, manual 2026-12-06)](docs/images/desk/desk-annotated.png)
+![Desk — numbered callouts (capture v1.01, manual 2026-12-06)](docs/images/desk/desk-annotated.png?v=20261206-0fc64f1)
 
 > Gallery **capture v1.01** (manual desk screenshot **1360×1087**, 2026-12-06). Numbered callouts **1–7** and **5b** only — **Recent runs** (session list after **Update simulation**) is not in this frame. Older **capture v1** (2026-11) was slider-only with no hold-out panel.
 
