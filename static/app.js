@@ -56,6 +56,8 @@ let state = {
   runHistory: [],
   holdout: null,
   selectionCutoff: null,
+  sliderMin: THR_SLIDER_MIN,
+  sliderMax: THR_SLIDER_MAX,
 };
 
 const sessionLog = [];
@@ -593,6 +595,7 @@ async function loadFromApi() {
     state.selectionCutoff = gridRes.selection_cutoff_date;
   }
   await loadHoldoutFromApi();
+  applyThresholdSliderBounds();
   return true;
 }
 
@@ -601,6 +604,7 @@ function loadMockOnly() {
   state.meta = { strategy: "pred_rf_0.55", generated_at: new Date().toISOString() };
   state.artifactGrid = MOCK_ARTIFACT_GRID;
   state.thresholdGrid = MOCK_GRID;
+  applyThresholdSliderBounds();
 }
 
 async function fetchRun(threshold) {
@@ -614,6 +618,48 @@ async function fetchRun(threshold) {
 
 function artifactRows() {
   return state.artifactGrid.length ? state.artifactGrid : MOCK_ARTIFACT_GRID;
+}
+
+function gridThresholdBounds() {
+  const grid = artifactRows();
+  if (!grid.length) {
+    return { min: THR_SLIDER_MIN, max: THR_SLIDER_MAX };
+  }
+  const thresholds = grid.map((row) => Number(row.threshold));
+  const gmin = Math.min(...thresholds);
+  const gmax = Math.max(...thresholds);
+  const pad = 0.05;
+  return {
+    min: Math.max(0, Math.round((gmin - pad) * 100) / 100),
+    max: Math.min(1, Math.round((gmax + pad) * 100) / 100),
+  };
+}
+
+function applyThresholdSliderBounds() {
+  const { min, max } = gridThresholdBounds();
+  state.sliderMin = min;
+  state.sliderMax = max;
+  const slider = document.getElementById("threshold");
+  const exact = document.getElementById("threshold-exact");
+  if (slider) {
+    slider.min = String(min);
+    slider.max = String(max);
+  }
+  if (exact) {
+    exact.min = String(min);
+    exact.max = String(max);
+  }
+}
+
+function pnlValueClass(value) {
+  if (value != null && !Number.isNaN(Number(value)) && Number(value) < 0) {
+    return "kpi-pnl-neg";
+  }
+  return "kpi-pnl-pos";
+}
+
+function holdoutKpiCard(label, value, valueClass) {
+  return `<div class="kpi"><label>${label}</label><div class="value ${valueClass}">${value}</div></div>`;
 }
 
 function nearestGridRow(threshold) {
@@ -724,20 +770,28 @@ function renderHoldoutPanel() {
       : h.strategy_beat_passive_cagr
         ? "Yes"
         : "No";
-  const cards = [
-    ["Strategy CAGR", fmtNum(strat.cagr_approx, 3), "kpi-cagr"],
-    ["Strategy P&L", fmtNum(strat.net_pnl_usd, 1), "kpi-pnl-pos"],
-    ["Passive CAGR", fmtNum(pass.cagr_approx, 3), "kpi-cagr"],
-    ["Passive P&L", fmtNum(pass.net_pnl_usd, 1), "kpi-pnl-pos"],
-    ["Beats passive (CAGR)", beat, ""],
-    ["Hold-out trades", fmtNum(strat.test_trades, 0), ""],
-  ];
-  kpiEl.innerHTML = cards
-    .map(
-      ([label, value, valueClass]) =>
-        `<div class="kpi"><label>${label}</label><div class="value ${valueClass}">${value}</div></div>`
-    )
-    .join("");
+  const beatClass = h.strategy_beat_passive_cagr ? "kpi-cagr" : "";
+  kpiEl.innerHTML = `
+    <div class="holdout-cols">
+      <div class="holdout-col holdout-col-strategy">
+        <p class="holdout-col-title">Strategy</p>
+        <div class="kpis">
+          ${holdoutKpiCard("CAGR", fmtNum(strat.cagr_approx, 3), "kpi-cagr")}
+          ${holdoutKpiCard("P&amp;L", fmtNum(strat.net_pnl_usd, 1), pnlValueClass(strat.net_pnl_usd))}
+        </div>
+      </div>
+      <div class="holdout-col holdout-col-passive">
+        <p class="holdout-col-title">Passive</p>
+        <div class="kpis">
+          ${holdoutKpiCard("CAGR", fmtNum(pass.cagr_approx, 3), "kpi-cagr")}
+          ${holdoutKpiCard("P&amp;L", fmtNum(pass.net_pnl_usd, 1), pnlValueClass(pass.net_pnl_usd))}
+        </div>
+      </div>
+    </div>
+    <div class="holdout-footer-kpis">
+      ${holdoutKpiCard("Beats passive (CAGR)", beat, beatClass)}
+      ${holdoutKpiCard("Hold-out trades", fmtNum(strat.test_trades, 0), "")}
+    </div>`;
   renderCommittedThresholdNote();
   updateSimScopeHint();
 }
@@ -766,7 +820,9 @@ function updateSimScopeHint() {
 function clampThreshold(value) {
   const n = Number(value);
   if (Number.isNaN(n)) return 0.55;
-  const clamped = Math.min(THR_SLIDER_MAX, Math.max(THR_SLIDER_MIN, n));
+  const min = state.sliderMin ?? THR_SLIDER_MIN;
+  const max = state.sliderMax ?? THR_SLIDER_MAX;
+  const clamped = Math.min(max, Math.max(min, n));
   return Math.round(clamped / THR_SLIDER_STEP) * THR_SLIDER_STEP;
 }
 
@@ -1146,6 +1202,7 @@ async function init() {
     state.artifactGrid.find((r) => r.threshold === 0.55)?.threshold ??
     state.thresholdGrid[0]?.threshold ??
     0.55;
+  applyThresholdSliderBounds();
   setThresholdValue(def);
   await runSimulation();
 }
