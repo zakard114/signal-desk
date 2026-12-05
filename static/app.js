@@ -658,10 +658,6 @@ function pnlValueClass(value) {
   return "kpi-pnl-pos";
 }
 
-function holdoutKpiCard(label, value, valueClass) {
-  return `<div class="kpi"><label>${label}</label><div class="value ${valueClass}">${value}</div></div>`;
-}
-
 function nearestGridRow(threshold) {
   const grid = artifactRows();
   let best = grid[0];
@@ -770,28 +766,20 @@ function renderHoldoutPanel() {
       : h.strategy_beat_passive_cagr
         ? "Yes"
         : "No";
-  const beatClass = h.strategy_beat_passive_cagr ? "kpi-cagr" : "";
-  kpiEl.innerHTML = `
-    <div class="holdout-cols">
-      <div class="holdout-col holdout-col-strategy">
-        <p class="holdout-col-title">Strategy</p>
-        <div class="kpis">
-          ${holdoutKpiCard("CAGR", fmtNum(strat.cagr_approx, 3), "kpi-cagr")}
-          ${holdoutKpiCard("P&amp;L", fmtNum(strat.net_pnl_usd, 1), pnlValueClass(strat.net_pnl_usd))}
-        </div>
-      </div>
-      <div class="holdout-col holdout-col-passive">
-        <p class="holdout-col-title">Passive</p>
-        <div class="kpis">
-          ${holdoutKpiCard("CAGR", fmtNum(pass.cagr_approx, 3), "kpi-cagr")}
-          ${holdoutKpiCard("P&amp;L", fmtNum(pass.net_pnl_usd, 1), pnlValueClass(pass.net_pnl_usd))}
-        </div>
-      </div>
-    </div>
-    <div class="holdout-footer-kpis">
-      ${holdoutKpiCard("Beats passive (CAGR)", beat, beatClass)}
-      ${holdoutKpiCard("Hold-out trades", fmtNum(strat.test_trades, 0), "")}
-    </div>`;
+  const cards = [
+    ["Strategy CAGR", fmtNum(strat.cagr_approx, 3), "kpi-cagr"],
+    ["Strategy P&L", fmtNum(strat.net_pnl_usd, 1), pnlValueClass(strat.net_pnl_usd)],
+    ["Passive CAGR", fmtNum(pass.cagr_approx, 3), "kpi-cagr"],
+    ["Passive P&L", fmtNum(pass.net_pnl_usd, 1), pnlValueClass(pass.net_pnl_usd)],
+    ["Beats passive (CAGR)", beat, ""],
+    ["Hold-out trades", fmtNum(strat.test_trades, 0), ""],
+  ];
+  kpiEl.innerHTML = cards
+    .map(
+      ([label, value, valueClass]) =>
+        `<div class="kpi"><label>${label}</label><div class="value ${valueClass}">${value}</div></div>`
+    )
+    .join("");
   renderCommittedThresholdNote();
   updateSimScopeHint();
 }

@@ -14,7 +14,7 @@
 
 **Cause:** Stale `app.css` — global `input[type="number"] { width: 100% }` overwrote `.threshold-exact` on older deploys.
 
-**Fix:** Hard refresh with cache bust (`?v=20261205-restore` or latest `static/index.html` query). Confirm hero **v1.10**. Pull `main` and check `.threshold-row .threshold-exact` has fixed width in `static/app.css`.
+**Fix:** Hard refresh with cache bust (`?v=20261205-restore` or latest `static/index.html` query). Confirm hero **v1.01**. Pull `main` and check `.threshold-row .threshold-exact` has fixed width in `static/app.css`.
 
 ## Hold-out panel does not change when dragging τ
 

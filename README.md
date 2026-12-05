@@ -2,7 +2,7 @@
 
 ![Signal Desk — US equity signals hero](docs/images/readme-hero-banner.jpg)
 
-**US equity ML signals — FastAPI + ledger UI over frozen simulation artifacts.** Desk UI **v1.10** (hold-out export block, typed threshold).
+**US equity ML signals — FastAPI + ledger UI over frozen simulation artifacts.** Desk UI **v1.01** (hold-out export block, typed threshold).
 
 **Capstone (Stock Markets Analytics Zoomcamp):** live desk in this repo + offline ML in [`pipeline/`](pipeline/) — see [`docs/PIPELINE.md`](docs/PIPELINE.md).
 
@@ -82,7 +82,7 @@ Per [course project rules](https://github.com/DataTalksClub/stock-markets-analyt
 
 ## Status
 
-**Portfolio-ready (Desk v1.10)** — typed τ + slider preview, hold-out panel (committed τ vs passive), six-point full-test grid (**0.55–0.60**), `GET /v1/holdout`, Ops overlay with in-app Grafana board.
+**Portfolio-ready (Desk v1.01)** — typed τ + slider preview, hold-out panel (committed τ vs passive), six-point full-test grid (**0.55–0.60**), `GET /v1/holdout`, Ops overlay with in-app Grafana board.
 
 **Public deploy:** `main` push → Docker rebuild on [Render](https://signal-desk-c3dx.onrender.com) ([`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md), [`render.yaml`](render.yaml)). Artifact refresh is **local export → commit → push → deploy** (not on Render).
 
@@ -92,7 +92,7 @@ Per [course project rules](https://github.com/DataTalksClub/stock-markets-analyt
 
 ## Quick demo
 
-**Example:** open the [live demo](https://signal-desk-c3dx.onrender.com), confirm **v1.10** beside the title, drag or type threshold **0.55 → 0.60** (preview KPIs; hold-out block unchanged), click **Update simulation**, then open **Ops → Grafana**.
+**Example:** open the [live demo](https://signal-desk-c3dx.onrender.com), confirm **v1.01** beside the title, drag or type threshold **0.55 → 0.60** (preview KPIs; hold-out block unchanged), click **Update simulation**, then open **Ops → Grafana**.
 
 Step-by-step scripts: [`docs/DEMO_WALKTHROUGH.md`](docs/DEMO_WALKTHROUGH.md).
 
@@ -102,7 +102,7 @@ Step-by-step scripts: [`docs/DEMO_WALKTHROUGH.md`](docs/DEMO_WALKTHROUGH.md).
 
 ## Features
 
-- **Web (v1.10):** threshold slider + numeric τ, full-test preview KPIs, **held-out final month** panel (committed τ vs passive), latest signals, ticker filter (**Latest signals** only)
+- **Web (v1.01):** threshold slider + numeric τ, full-test preview KPIs, **held-out final month** panel (committed τ vs passive), latest signals, ticker filter (**Latest signals** only)
 - **API:** `/v1/threshold-grid`, `/v1/holdout`, `/v1/simulation?threshold=`, `/v1/signals/latest?threshold=`, `/health`, `/v1/meta`
 - **Ops:** in-browser overlay — **Inspector · Log · API · Grafana** tab; `GET /ops/board` (audit + rate/latency charts in-process)
 
@@ -191,27 +191,27 @@ render.yaml          # Blueprint (service signal-desk)
 
 ### Desk (numbered callouts)
 
-Live desk on Render (UI **v1.10**) — threshold slider + numeric τ, hold-out panel, **Update simulation**, Recent runs.  
+Live desk on Render (UI **v1.01**) — threshold slider + numeric τ, hold-out panel, **Update simulation**, Recent runs.  
 https://signal-desk-c3dx.onrender.com
 
 ![Desk — numbered callouts (screenshot baseline v1 layout)](docs/images/desk/desk-annotated.png)
 
-> Screenshot above is **capture v1** (slider only, no hold-out panel). Current live UI (**v1.10**) adds typed threshold, held-out panel, and version badge beside the title until gallery images are re-captured.
+> Screenshot above is **capture v1** (slider only, no hold-out panel). Current live UI (**v1.01**) adds typed threshold, held-out panel, and version badge beside the title until gallery images are re-captured.
 
 | # | UI element | What it does |
 |---|------------|--------------|
-| 1 | Hero **v1.10** + run-meta | Desk UI version badge, artifact strategy column, `generated_at` |
+| 1 | Hero **v1.01** + run-meta | Desk UI version badge, artifact strategy column, `generated_at` |
 | 2 | Probability threshold | Slider + **typed τ** (`#threshold-exact`); **0.55–0.60** grid preview snaps to nearest row |
 | 3 | Notional / fee | Scale preview P&L and capital |
 | 3b | Ticker filter | **Latest signals** rows only (no Ops/API change) |
 | 4 | Update simulation / Reset | Commits threshold; appends **Recent runs** |
 | 5 | Preview scope + KPIs | `#sim-scope-hint` (full test); top KPI row updates with slider (not hold-out) |
-| 5b | Held-out final month | **v1.10+** — committed τ vs passive; **does not** follow slider (see live UI or re-capture) |
+| 5b | Held-out final month | **v1.01+** — committed τ vs passive; **does not** follow slider (see live UI or re-capture) |
 | 6 | Recent runs | Last runs in this browser session (up to 8) |
 | 7 | Latest signals | Signal rows for the active threshold |
 | 8 | Ops | Inspector · Log · API · Grafana in the same window |
 
-**Annotated PNG (v1 capture):** markers **1–8** match the image; rows **5b** and typed τ (**#2** sub-field) are documented for **live v1.10** — re-capture then update [`marker_coords.json`](docs/images/desk/marker_coords.json) and run `ops/annotate_desk_preview.py`.
+**Annotated PNG (v1 capture):** markers **1–8** match the image; rows **5b** and typed τ (**#2** sub-field) are documented for **live v1.01** — re-capture then update [`marker_coords.json`](docs/images/desk/marker_coords.json) and run `ops/annotate_desk_preview.py`.
 
 Plain capture: [`docs/images/desk/desk-after-update.png`](docs/images/desk/desk-after-update.png). Extended gallery: [`docs/PREVIEW.md`](docs/PREVIEW.md).
 
