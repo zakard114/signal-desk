@@ -62,7 +62,7 @@ Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out
 
 ![Desk — annotated callouts (capture v1.01)](./images/desk/desk-annotated.png)
 
-> **capture v1.01** (manual **1360×1087**, 2026-12-06). **6** = Recent runs (empty in PNG; marker = slot above Latest signals). Legacy **capture v1** (2026-11): slider only, no hold-out.
+> **capture v1.01** (manual **1360×1087**, 2026-12-06). Callouts **1–7** + **5b**; Recent runs not numbered in PNG. Legacy **capture v1** (2026-11): slider only, no hold-out.
 
 | # | UI element | What it does |
 |---|------------|--------------|
@@ -70,12 +70,11 @@ Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out
 | 2 | Probability threshold | Slider + **#threshold-exact**; **0.55–0.60** grid; preview snaps to nearest exported row |
 | 3 | Trade size (USD) | Preview P&L scaling (+ fee in column) |
 | 3b | Ticker filter | Filters **Latest signals** rows only (no Ops/API) |
-| 4 | Update simulation / Reset | API commit; appends **Recent runs** |
+| 4 | Update simulation / Reset | API commit; may append **Recent runs** live (not in gallery) |
 | 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **full test** window only |
 | 5b | Held-out final month | `#holdout-panel` — **6 tiles**, committed τ vs passive; dates in `#holdout-meta` |
-| 6 | Recent runs | Last runs in this session (up to 8) |
-| 7 | Latest signals | Rows for active (preview) threshold |
-| 8 | Ops | Inspector · Log · API · Grafana |
+| 6 | Latest signals | Rows for active (preview) threshold |
+| 7 | Ops | Inspector · Log · API · Grafana |
 
 Plain capture (no numbers): [desk-after-update.png](./images/desk/desk-after-update.png) — **capture v1.01**.
 
