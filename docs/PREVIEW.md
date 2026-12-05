@@ -2,7 +2,7 @@
 
 **Status:** Folded into root [README](../README.md) (hero, architecture infographic, desk + Ops). This file is the extended gallery and annotation notes.  
 **Desk UI:** **v1.01** (hold-out panel, typed τ, `GET /v1/holdout`).  
-**Pixel captures:** desk gallery **capture v1.01** (2026-12-05); Ops tab PNGs unchanged unless re-shot.
+**Pixel captures:** desk gallery **capture v1.01** (manual, 2026-12-06); Ops tab PNGs unchanged unless re-shot.
 
 ---
 
@@ -62,7 +62,7 @@ Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out
 
 ![Desk — annotated callouts (capture v1.01)](./images/desk/desk-annotated.png)
 
-> **capture v1.01** (2026-12-05). Legacy **capture v1** (2026-11): slider only, no hold-out.
+> **capture v1.01** (manual **1360×1193**, 2026-12-06). Legacy **capture v1** (2026-11): slider only, no hold-out.
 
 | # | UI element | What it does |
 |---|------------|--------------|

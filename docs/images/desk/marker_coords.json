@@ -1,19 +1,17 @@
 {
-  "source_capture": "1770x938",
-  "layout_viewport_h": 900,
-  "layout_y_bias": 40,
-  "capture_baseline": "v1.01 (2026-12-05) — hold-out 6 tiles, typed τ, v1.01 badge beside title",
-  "note": "dom_* = getBoundingClientRect center @ 1360x900 viewport; layout_y_bias compensates full-page screencapture vs live viewport",
+  "source_capture": "1360x1193",
+  "capture_baseline": "v1.01 (2026-12-06) — manual desk capture; hold-out 6 tiles, typed τ, v1.01 beside title",
+  "note": "x,y = normalized center on desk-after-update.png (manual Chrome capture, 1360px wide)",
   "markers": [
-    { "label": "1", "dom_x": 673, "dom_y": 86, "target": "Hero Signal Desk + v1.01 badge + run-meta band" },
-    { "label": "2", "dom_x": 303, "dom_y": 395, "target": "Probability threshold (.threshold-row: slider + #threshold-exact)" },
-    { "label": "3", "dom_x": 303, "dom_y": 562, "target": "Trade size #notional (+ fee field below in same column)" },
-    { "label": "b", "dom_x": 303, "dom_y": 725, "target": "Ticker filter #ticker-filter", "small": true },
-    { "label": "4", "dom_x": 238, "dom_y": 798, "target": "Update simulation #btn-run" },
-    { "label": "5", "dom_x": 843, "dom_y": 450, "target": "Preview KPIs #kpis + #sim-scope-hint above" },
-    { "label": "5b", "dom_x": 843, "dom_y": 653, "target": "Held-out final month #holdout-panel (6 KPI tiles)" },
-    { "label": "6", "dom_x": 843, "dom_y": 861, "target": "Recent runs #run-history" },
-    { "label": "7", "dom_x": 843, "dom_y": 927, "target": "Latest signals table" },
-    { "label": "8", "dom_x": 1304, "dom_y": 30, "target": "Ops #open-ops" }
+    { "label": "1", "x": 0.382, "y": 0.046, "target": "Hero Signal Desk + v1.01 badge + run-meta band" },
+    { "label": "2", "x": 0.206, "y": 0.208, "target": "Probability threshold (.threshold-row: slider + #threshold-exact)" },
+    { "label": "3", "x": 0.206, "y": 0.334, "target": "Trade size #notional (+ fee field below in same column)" },
+    { "label": "b", "x": 0.206, "y": 0.446, "target": "Ticker filter #ticker-filter", "small": true },
+    { "label": "4", "x": 0.205, "y": 0.528, "target": "Update simulation #btn-run" },
+    { "label": "5", "x": 0.478, "y": 0.260, "target": "Preview KPIs #kpis + #sim-scope-hint above" },
+    { "label": "5b", "x": 0.478, "y": 0.419, "target": "Held-out final month #holdout-panel (6 KPI tiles)" },
+    { "label": "6", "x": 0.478, "y": 0.552, "target": "Recent runs #run-history (above Latest signals when scrolled)" },
+    { "label": "7", "x": 0.478, "y": 0.628, "target": "Latest signals table" },
+    { "label": "8", "x": 0.963, "y": 0.023, "target": "Ops #open-ops" }
   ]
 }
