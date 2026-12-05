@@ -10,8 +10,8 @@
     { "label": "3b", "dom_x": 310, "dom_y": 654, "target": "Ticker filter #ticker-filter", "small": true },
     { "label": "4", "dom_x": 245, "dom_y": 727, "target": "Update simulation #btn-run" },
     { "label": "5", "dom_x": 593, "dom_y": 379, "target": "Preview KPIs #kpis (first tile)" },
-    { "label": "5b", "dom_x": 850, "dom_y": 557, "target": "Held-out final month #holdout-panel" },
-    { "label": "6", "dom_x": 850, "dom_y": 835, "target": "Latest signals table (first row)" },
-    { "label": "7", "dom_x": 1290, "dom_y": 62, "target": "Ops #open-ops (beside label, not on text)" }
+    { "label": "5b", "dom_x": 850, "dom_y": 538, "target": "Held-out final month #holdout-panel" },
+    { "label": "6", "dom_x": 850, "dom_y": 816, "target": "Latest signals table (first row)" },
+    { "label": "7", "dom_x": 1308, "dom_y": 62, "target": "Ops #open-ops (beside label, not on text)" }
   ]
 }
