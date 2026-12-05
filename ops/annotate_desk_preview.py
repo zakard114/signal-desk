@@ -90,21 +90,26 @@ def layout_pixel_to_norm(
 
 def load_markers(im: Image.Image) -> list[tuple[float, float, str, bool]]:
     data = json.loads(COORDS.read_text(encoding="utf-8"))
+    w, h = im.size
     box = content_bbox(im)
     layout_h = float(data.get("layout_viewport_h", LAYOUT_VIEWPORT_H))
     y_bias = float(data.get("layout_y_bias", 0))
     out: list[tuple[float, float, str, bool]] = []
     for m in data["markers"]:
         if "dom_x" in m and "dom_y" in m:
-            x, y = layout_pixel_to_norm(
-                float(m["dom_x"]),
-                float(m["dom_y"]),
-                im.size[0],
-                im.size[1],
-                box,
-                layout_h,
-                y_bias,
-            )
+            if data.get("coord_mode") == "viewport_px":
+                x = float(m["dom_x"]) / w
+                y = float(m["dom_y"]) / h
+            else:
+                x, y = layout_pixel_to_norm(
+                    float(m["dom_x"]),
+                    float(m["dom_y"]),
+                    im.size[0],
+                    im.size[1],
+                    box,
+                    layout_h,
+                    y_bias,
+                )
         else:
             x, y = float(m["x"]), float(m["y"])
         out.append((x, y, str(m["label"]), bool(m.get("small", False))))
