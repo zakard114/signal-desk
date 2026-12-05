@@ -62,7 +62,7 @@ Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out
 
 ![Desk — annotated callouts (capture v1.01)](./images/desk/desk-annotated.png)
 
-> **capture v1.01** (manual **1360×1193**, 2026-12-06). Legacy **capture v1** (2026-11): slider only, no hold-out.
+> **capture v1.01** (manual **1360×1087**, 2026-12-06). **6** = Recent runs (empty in PNG; marker = slot above Latest signals). Legacy **capture v1** (2026-11): slider only, no hold-out.
 
 | # | UI element | What it does |
 |---|------------|--------------|
