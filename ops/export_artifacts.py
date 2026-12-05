@@ -26,6 +26,7 @@ sys.path.insert(0, str(PIPELINE_ROOT))
 
 from src.load_data import load_combined_parquet  # noqa: E402
 from src.modeling import attach_predictions, build_labeled_frame, fit_random_forest  # noqa: E402
+from src.holdout_export import build_holdout_final_month_block  # noqa: E402
 from src.simulation import latest_signals, vector_simulate  # noqa: E402
 
 DEFAULT_THRESHOLD = 0.55
@@ -68,6 +69,12 @@ def main() -> int:
         )
 
     default = next(g for g in grid if g["threshold"] == DEFAULT_THRESHOLD)
+    run_frame, committed_pred = attach_predictions(frame.copy(), proba, DEFAULT_THRESHOLD)
+    holdout_final_month = build_holdout_final_month_block(
+        run_frame,
+        committed_pred,
+        DEFAULT_THRESHOLD,
+    )
     payload = {
         "product": "Signal Desk",
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -83,6 +90,12 @@ def main() -> int:
         "simulation": default["simulation"],
         "latest_signals": default["latest_signals"],
         "threshold_grid": grid,
+        "selection_cutoff_date": holdout_final_month.get("selection_cutoff_date"),
+        "holdout_final_month": holdout_final_month,
+        "threshold_grid_scope": {
+            "label": "full_test_preview",
+            "note": "Slider explores these KPIs; not the held-out final month.",
+        },
     }
     out = ROOT / "artifacts" / "latest.json"
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

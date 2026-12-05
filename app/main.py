@@ -64,6 +64,23 @@ def meta():
     }
 
 
+@app.get("/v1/holdout")
+def holdout_final_month():
+    try:
+        data = load_artifact()
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    block = data.get("holdout_final_month")
+    if not block:
+        raise HTTPException(status_code=404, detail="holdout_final_month not in artifact")
+    return {
+        "selection_cutoff_date": data.get("selection_cutoff_date") or block.get("selection_cutoff_date"),
+        "default_threshold": data.get("default_threshold", 0.55),
+        "holdout_final_month": block,
+        "threshold_grid_scope": data.get("threshold_grid_scope"),
+    }
+
+
 @app.get("/v1/threshold-grid")
 def threshold_grid():
     try:
@@ -74,6 +91,8 @@ def threshold_grid():
     return {
         "default_threshold": data.get("default_threshold", 0.55),
         "defaults": data.get("defaults", {}),
+        "selection_cutoff_date": data.get("selection_cutoff_date"),
+        "threshold_grid_scope": data.get("threshold_grid_scope"),
         "grid": [
             {
                 "threshold": g["threshold"],

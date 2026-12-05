@@ -39,6 +39,12 @@ Verified snapshot: [`pipeline/docs/analysis_snapshot.json`](../pipeline/docs/ana
 
 From repository root:
 
+`export_artifacts.py` writes `artifacts/latest.json` with:
+
+- `threshold_grid` — full **test** window sims for desk slider (0.55–0.60)
+- `selection_cutoff_date` — last date used before the held-out final calendar month
+- `holdout_final_month` — **committed** threshold strategy vs **passive** on that month only (`GET /v1/holdout`)
+
 ```bash
 python ops/export_artifacts.py
 git add artifacts/latest.json

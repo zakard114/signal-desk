@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/app.css?v=20261119-commit" />
+    <link rel="stylesheet" href="/static/app.css?v=20261205-holdout" />
   </head>
   <body class="mode-desk">
     <div class="chrome">
@@ -40,11 +40,25 @@
               Probability threshold
               <span class="val" id="threshold-val">0.55</span>
             </label>
-          <input id="threshold" type="range" min="0.5" max="0.65" step="0.01" value="0.55" />
-          <p class="field-hint">
-            Drag inputs to preview the desk. Click <strong>Update simulation</strong> to apply to the
-            system (Ops, Recent runs).
-          </p>
+            <div class="threshold-row">
+              <input id="threshold" type="range" min="0.5" max="0.65" step="0.01" value="0.55" />
+              <input
+                id="threshold-exact"
+                class="threshold-exact"
+                type="number"
+                min="0.5"
+                max="0.65"
+                step="0.01"
+                value="0.55"
+                inputmode="decimal"
+                aria-label="Probability threshold exact value"
+              />
+            </div>
+            <p class="field-hint field-hint-tight" id="committed-threshold-note" hidden></p>
+            <p class="field-hint">
+              Drag the slider or type a value (preview snaps to the nearest exported grid point).
+              Click <strong>Update simulation</strong> for Ops and Recent runs.
+            </p>
         </div>
           <div class="field">
             <label for="notional">Trade size (USD)</label>
@@ -69,7 +83,15 @@
 
         <main class="panel results" id="results">
           <h2>Simulation output</h2>
+          <p class="sim-scope-hint" id="sim-scope-hint">
+            Preview — full test window (slider). Held-out final month is below (committed threshold only).
+          </p>
           <div class="kpis" id="kpis"></div>
+          <section class="holdout-panel" id="holdout-panel" hidden aria-label="Held-out final month">
+            <h3 class="holdout-heading">Held-out final month (committed threshold)</h3>
+            <p class="holdout-meta" id="holdout-meta"></p>
+            <div class="kpis holdout-kpis" id="holdout-kpis"></div>
+          </section>
           <div class="run-history" id="run-history" hidden>
             <h3 class="run-history-heading">Recent runs</h3>
             <ol class="run-history-list" id="run-history-list"></ol>
@@ -178,6 +200,10 @@
                   <td><button type="button" class="try-api" data-path="/v1/signals/latest" data-threshold="1">Try</button></td>
                 </tr>
                 <tr>
+                  <td class="meth">GET</td><td><code>/v1/holdout</code></td><td>Final-month hold-out (committed τ)</td>
+                  <td><button type="button" class="try-api" data-path="/v1/holdout">Try</button></td>
+                </tr>
+                <tr>
                   <td class="meth">GET</td><td><code>/ops/board</code></td><td>Ops Grafana board</td>
                   <td><button type="button" class="try-api" data-path="/ops/board">Try</button></td>
                 </tr>
@@ -256,6 +282,6 @@
       </section>
     </div>
 
-    <script src="/static/app.js?v=20261119-commit"></script>
+    <script src="/static/app.js?v=20261205-holdout"></script>
   </body>
 </html>

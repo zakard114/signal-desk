@@ -54,10 +54,15 @@ let state = {
   lastSim: null,
   lastSignalCount: 0,
   runHistory: [],
+  holdout: null,
+  selectionCutoff: null,
 };
 
 const sessionLog = [];
 const RUN_HISTORY_MAX = 8;
+const THR_SLIDER_MIN = 0.5;
+const THR_SLIDER_MAX = 0.65;
+const THR_SLIDER_STEP = 0.01;
 
 function fmtNum(n, digits = 2) {
   if (n == null || Number.isNaN(n)) return "—";
@@ -543,6 +548,20 @@ function scaleSimulation(sim, notional, fee) {
   return out;
 }
 
+async function loadHoldoutFromApi() {
+  try {
+    const data = await fetchJson("/v1/holdout");
+    state.holdout = data.holdout_final_month || null;
+    state.selectionCutoff = data.selection_cutoff_date || null;
+  } catch {
+    state.holdout = null;
+    state.selectionCutoff = null;
+  }
+  renderHoldoutPanel();
+  renderCommittedThresholdNote();
+  updateSimScopeHint();
+}
+
 async function loadFromApi() {
   const [meta, gridRes] = await Promise.all([
     fetchJson("/v1/meta"),
@@ -570,6 +589,10 @@ async function loadFromApi() {
     }));
   }
   if (gridRes.defaults) state.defaults = gridRes.defaults;
+  if (gridRes.selection_cutoff_date) {
+    state.selectionCutoff = gridRes.selection_cutoff_date;
+  }
+  await loadHoldoutFromApi();
   return true;
 }
 
@@ -679,6 +702,85 @@ function renderRunHistory() {
     .join("");
 }
 
+function renderHoldoutPanel() {
+  const panel = document.getElementById("holdout-panel");
+  const metaEl = document.getElementById("holdout-meta");
+  const kpiEl = document.getElementById("holdout-kpis");
+  if (!panel || !metaEl || !kpiEl) return;
+  const h = state.holdout;
+  if (!h || !h.strategy) {
+    panel.hidden = true;
+    kpiEl.innerHTML = "";
+    return;
+  }
+  panel.hidden = false;
+  const thr = h.committed_threshold != null ? Number(h.committed_threshold).toFixed(2) : "—";
+  metaEl.textContent = `Committed τ ${thr} · selection cutoff ${h.selection_cutoff_date || "—"} · hold-out ${h.holdout_start_date || "—"} → ${h.holdout_end_date || "—"}`;
+  const strat = h.strategy;
+  const pass = h.passive || {};
+  const beat =
+    h.strategy_beat_passive_cagr == null
+      ? "—"
+      : h.strategy_beat_passive_cagr
+        ? "Yes"
+        : "No";
+  const cards = [
+    ["Strategy CAGR", fmtNum(strat.cagr_approx, 3), "kpi-cagr"],
+    ["Strategy P&L", fmtNum(strat.net_pnl_usd, 1), "kpi-pnl-pos"],
+    ["Passive CAGR", fmtNum(pass.cagr_approx, 3), "kpi-cagr"],
+    ["Passive P&L", fmtNum(pass.net_pnl_usd, 1), "kpi-pnl-pos"],
+    ["Beats passive (CAGR)", beat, ""],
+    ["Hold-out trades", fmtNum(strat.test_trades, 0), ""],
+  ];
+  kpiEl.innerHTML = cards
+    .map(
+      ([label, value, valueClass]) =>
+        `<div class="kpi"><label>${label}</label><div class="value ${valueClass}">${value}</div></div>`
+    )
+    .join("");
+  renderCommittedThresholdNote();
+  updateSimScopeHint();
+}
+
+function renderCommittedThresholdNote() {
+  const el = document.getElementById("committed-threshold-note");
+  if (!el) return;
+  const h = state.holdout;
+  if (!h || h.committed_threshold == null) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  el.hidden = false;
+  el.textContent = `Hold-out panel uses committed τ ${Number(h.committed_threshold).toFixed(2)} only — not your slider preview.`;
+}
+
+function updateSimScopeHint() {
+  const el = document.getElementById("sim-scope-hint");
+  if (!el) return;
+  const cutoff = state.selectionCutoff || state.holdout?.selection_cutoff_date;
+  const cutoffBit = cutoff ? ` Selection cutoff ${cutoff}.` : "";
+  el.textContent = `Preview — full test window (slider or typed τ).${cutoffBit} Held-out final month below uses the committed threshold only.`;
+}
+
+function clampThreshold(value) {
+  const n = Number(value);
+  if (Number.isNaN(n)) return 0.55;
+  const clamped = Math.min(THR_SLIDER_MAX, Math.max(THR_SLIDER_MIN, n));
+  return Math.round(clamped / THR_SLIDER_STEP) * THR_SLIDER_STEP;
+}
+
+function setThresholdValue(value) {
+  const v = clampThreshold(value);
+  const slider = document.getElementById("threshold");
+  const exact = document.getElementById("threshold-exact");
+  if (slider) slider.value = String(v);
+  if (exact) exact.value = v.toFixed(2);
+  const label = document.getElementById("threshold-val");
+  if (label) label.textContent = v.toFixed(2);
+  return v;
+}
+
 function renderKpis(sim, opts = {}) {
   const { flash = true } = opts;
   const pnl = sim.net_pnl_usd;
@@ -711,7 +813,12 @@ function previewDesk() {
   state.lastSignalCount = renderSignals(state.deskSignals, tickerFilter);
   const meta = document.getElementById("run-meta");
   if (meta) {
-    meta.textContent = `Strategy ${sim.pred_column || "—"} · artifact ${state.meta.generated_at || "—"}`;
+    const gridThr = row.threshold;
+    const snap =
+      Math.abs(threshold - gridThr) > THR_SLIDER_STEP / 2
+        ? ` · preview grid τ ${gridThr.toFixed(2)}`
+        : "";
+    meta.textContent = `Strategy ${sim.pred_column || "—"}${snap} · artifact ${state.meta.generated_at || "—"}`;
   }
   setPendingHint(controlsDirty());
 }
@@ -732,7 +839,10 @@ function renderSignals(rows, filter) {
 }
 
 function readControls() {
-  const threshold = parseFloat(document.getElementById("threshold").value);
+  const slider = document.getElementById("threshold");
+  const exact = document.getElementById("threshold-exact");
+  const raw = exact && document.activeElement === exact ? exact.value : slider?.value;
+  const threshold = clampThreshold(raw);
   const notional = parseFloat(document.getElementById("notional").value) || 100;
   const fee = parseFloat(document.getElementById("fee").value) || 0.002;
   const tickerFilter = document.getElementById("ticker-filter").value;
@@ -740,8 +850,8 @@ function readControls() {
 }
 
 function syncThresholdLabel() {
-  const v = document.getElementById("threshold").value;
-  document.getElementById("threshold-val").textContent = parseFloat(v).toFixed(2);
+  const slider = document.getElementById("threshold");
+  if (slider) setThresholdValue(slider.value);
 }
 
 function defaultDeskControls() {
@@ -760,7 +870,7 @@ function defaultDeskControls() {
 
 async function resetDeskInputs() {
   const d = defaultDeskControls();
-  document.getElementById("threshold").value = String(d.threshold);
+  setThresholdValue(d.threshold);
   document.getElementById("notional").value = String(d.notional);
   document.getElementById("fee").value = String(d.fee);
   document.getElementById("ticker-filter").value = "";
@@ -838,6 +948,7 @@ function syncApiSample() {
   const thr = readControls().threshold.toFixed(2);
   el.textContent = `GET ${base}/v1/simulation?threshold=${thr}
 GET ${base}/v1/signals/latest?threshold=${thr}
+GET ${base}/v1/holdout
 GET ${base}/health
 GET ${base}/ops/board`;
 }
@@ -990,9 +1101,17 @@ async function runSimulation(opts = {}) {
 
 function bindUi() {
   document.getElementById("threshold").addEventListener("input", () => {
-    syncThresholdLabel();
+    setThresholdValue(document.getElementById("threshold").value);
     previewDesk();
   });
+  const thresholdExact = document.getElementById("threshold-exact");
+  if (thresholdExact) {
+    thresholdExact.addEventListener("input", () => previewDesk());
+    thresholdExact.addEventListener("change", () => {
+      setThresholdValue(thresholdExact.value);
+      previewDesk();
+    });
+  }
   document.getElementById("notional").addEventListener("input", () => {
     previewDesk();
   });
@@ -1023,9 +1142,11 @@ async function init() {
     document.getElementById("preview-badge").textContent = "UI preview (mock data)";
     document.getElementById("run-meta").textContent = "Offline preview — start API for live artifact";
   }
-  const def = state.thresholdGrid[0]?.threshold ?? 0.55;
-  document.getElementById("threshold").value = String(def);
-  syncThresholdLabel();
+  const def =
+    state.artifactGrid.find((r) => r.threshold === 0.55)?.threshold ??
+    state.thresholdGrid[0]?.threshold ??
+    0.55;
+  setThresholdValue(def);
   await runSimulation();
 }
 

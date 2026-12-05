@@ -77,6 +77,68 @@ body {
   background: var(--surface-hover);
 }
 
+.threshold-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.threshold-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.threshold-exact {
+  flex: 0 0 4.75rem;
+  width: 4.75rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.field-hint-tight {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.sim-scope-hint {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 52rem;
+}
+
+.holdout-panel {
+  margin: 1.35rem 0 1.75rem;
+  padding: 1rem 1.1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(212, 162, 76, 0.28);
+  background: var(--accent-dim);
+}
+
+.holdout-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.holdout-meta {
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.holdout-kpis .kpi {
+  background: var(--surface);
+}
+
 .hero h1 {
   font-size: 1.85rem;
   font-weight: 600;

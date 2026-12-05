@@ -1,8 +1,8 @@
 {
   "product": "Signal Desk",
-  "generated_at": "2026-11-20T12:33:22+00:00",
+  "generated_at": "2026-12-04T10:38:30+00:00",
   "source": {
-    "pipeline": "ZoomCamp SMA/Project",
+    "pipeline": "signal-desk/pipeline",
     "data_path_note": "Local parquet on E:; not stored in this repo"
   },
   "defaults": {
@@ -200,5 +200,37 @@
         }
       ]
     }
-  ]
+  ],
+  "selection_cutoff_date": "2026-08-31",
+  "holdout_final_month": {
+    "committed_threshold": 0.55,
+    "pred_column": "pred_rf_0.55",
+    "selection_cutoff_date": "2026-08-31",
+    "holdout_start_date": "2026-09-01",
+    "holdout_end_date": "2026-09-18",
+    "strategy": {
+      "pred_column": "pred_rf_0.55",
+      "test_trades": 54,
+      "avg_trades_per_day": 5.4,
+      "q75_trades_per_day": 9.5,
+      "assumed_capital_usd": 28500.0,
+      "net_pnl_usd": -10.799999999999995,
+      "cagr_approx": 0.9918897284512814,
+      "window_years": 0.04654346338124572
+    },
+    "passive": {
+      "label": "passive_all_test_rows",
+      "test_trades": 437,
+      "net_pnl_usd": -87.4,
+      "cagr_approx": 0.9812027117349226,
+      "assumed_capital_usd": 99000.0,
+      "window_years": 0.04654346338124572
+    },
+    "strategy_beat_passive_cagr": true,
+    "note": "Held-out metrics use committed_threshold only; threshold_grid slider previews use the full test window."
+  },
+  "threshold_grid_scope": {
+    "label": "full_test_preview",
+    "note": "Slider explores these KPIs; not the held-out final month."
+  }
 }
