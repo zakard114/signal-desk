@@ -32,6 +32,8 @@ python run_analysis.py
 
 PowerShell: same `cd pipeline`, activate venv, `python run.py`.
 
+**Equity curve (Echo-style report):** `run.py` also writes `pipeline/docs/figures/equity_curve.png` and `equity_curve.csv` (strategy vs passive on the test window). Local verification steps: [`EQUITY_CURVE.md`](EQUITY_CURVE.md).
+
 Deep notes: [`pipeline/docs/FINDINGS.md`](../pipeline/docs/FINDINGS.md).  
 Verified snapshot: [`pipeline/docs/analysis_snapshot.json`](../pipeline/docs/analysis_snapshot.json).
 

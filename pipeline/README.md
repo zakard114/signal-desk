@@ -56,6 +56,7 @@ Plus lecture TA, patterns, macro, and dummy sets in `FEATURE_SETS` → **216** m
 - **Simulation:** vector sim + **exact `iterrows` reinvest** (`src/exact_simulation.py`); top-3/day and probability-scaled sizing (`src/strategies_advanced.py`); **CAGR**, **Sharpe**, **max drawdown**, rolling windows vs passive baseline and **^GSPC** (`src/benchmark.py`, `src/sp500_benchmark.py`)
 - **Analysis:** `python run_analysis.py` → `docs/analysis_snapshot.json`; ticker/month precision (`src/analysis.py`)
 - **EDA:** `python run_eda.py` → correlation chart in [`docs/figures/`](docs/figures/)
+- **Equity report:** every `python run.py` → `docs/figures/equity_curve.png` + `equity_curve.csv` — see [`../docs/EQUITY_CURVE.md`](../docs/EQUITY_CURVE.md)
 
 ## Repository layout
 

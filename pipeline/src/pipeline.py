@@ -16,6 +16,7 @@ from .modeling import (
     fit_random_forest,
     fit_xgboost,
 )
+from .equity_report import export_equity_curve
 from .simulation import latest_signals, vector_simulate
 from .sp500_benchmark import strategy_beats_benchmark, spy_buy_hold_cagr
 from .strategies_advanced import (
@@ -41,6 +42,7 @@ class PipelineResult:
     sp500_benchmark: dict = field(default_factory=dict)
     beats_spx_cagr: bool | None = None
     incremental_meta: dict = field(default_factory=dict)
+    equity_report: dict = field(default_factory=dict)
 
 
 def run_pipeline() -> PipelineResult:
@@ -63,6 +65,7 @@ def run_pipeline() -> PipelineResult:
     comparison = compare_strategies(frame, strategy_cols)
     pred_col = f"pred_rf_{PRED_THRESHOLD:.2f}"
     sim = vector_simulate(frame, pred_col)
+    equity_report = export_equity_curve(frame, pred_col)
     exact = exact_iterrows_simulate(frame, pred_col)
     advanced = {
         "top3_per_day": vector_simulate(frame, top3_col),
@@ -91,4 +94,5 @@ def run_pipeline() -> PipelineResult:
         sp500_benchmark=spy,
         beats_spx_cagr=beats,
         incremental_meta=inc_meta,
+        equity_report=equity_report,
     )

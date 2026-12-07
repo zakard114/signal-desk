@@ -45,6 +45,20 @@ def main() -> int:
     print(f"  passive baseline: trades={passive.get('test_trades')} cagr={passive.get('cagr_approx')}")
     diag = result.diagnostics.get("overall_test", {})
     print(f"--- Diagnostics (test) precision={diag.get('precision')} recall={diag.get('recall')} ---")
+    eq = result.equity_report or {}
+    print("--- Equity report (reproducible) ---")
+    if eq.get("png"):
+        print(f"  png: {eq.get('png')}")
+        print(f"  csv: {eq.get('csv')}")
+        print(
+            "  verify: strategy_net_pnl_usd={0} (compare simulation net_pnl_usd); "
+            "passive_net_pnl_usd={1}".format(
+                eq.get("strategy_net_pnl_usd"),
+                eq.get("passive_net_pnl_usd"),
+            )
+        )
+    else:
+        print(f"  (skipped: {eq.get('error', 'unknown')})")
     print("--- Latest test-day signals (primary) ---")
     if result.latest_trades is not None and len(result.latest_trades):
         print(result.latest_trades.to_string(index=False))

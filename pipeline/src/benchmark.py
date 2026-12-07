@@ -18,6 +18,16 @@ def daily_trade_pnl(frame: pd.DataFrame, pred_col: str) -> pd.Series:
     return rows.groupby("Date")["pnl"].sum().sort_index()
 
 
+def passive_daily_pnl(frame: pd.DataFrame) -> pd.Series:
+    """Daily net P&L if every test row gets one $100 trade (passive_baseline granularity)."""
+    test = frame[frame.split == "test"]
+    if test.empty:
+        return pd.Series(dtype=float)
+    rows = test.loc[:, ["Date", "growth_future_30d"]].copy()
+    rows["pnl"] = TRADE_NOTIONAL * (rows["growth_future_30d"] - 1 - FEE_RATE)
+    return rows.groupby("Date")["pnl"].sum().sort_index()
+
+
 def rolling_annualized_returns(daily: pd.Series, window_days: int = 63) -> dict:
     """Approximate rolling CAGR windows on cumulative daily P&L (rubric metrics)."""
     if daily.empty:

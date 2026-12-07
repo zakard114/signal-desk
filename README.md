@@ -176,7 +176,7 @@ Step-by-step Mermaid (TD) and ASCII: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 app/                 # FastAPI, audit middleware, /ops/board
 static/              # Desk + Ops UI (index.html, app.js, app.css)
 ops/                 # export_artifacts.py, screenshot helpers
-pipeline/            # Capstone ML: run.py, src/, FINDINGS, analysis_snapshot
+pipeline/            # Capstone ML: run.py, src/, FINDINGS, analysis_snapshot, docs/figures/equity_curve.*
 artifacts/           # latest.json (committed; baked into Docker)
 docs/                # Architecture, Ops, PIPELINE, walkthrough, images/
 Dockerfile           # Render image
