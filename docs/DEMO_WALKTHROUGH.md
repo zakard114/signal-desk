@@ -14,7 +14,7 @@ The artifact stores **six cutoffs only**: **0.55, 0.56, 0.57, 0.58, 0.59, 0.60**
 | **0.56** | 2780 | 9,897 | 1.101 | 2 (no RELIANCE) |
 | **0.60** | 745 | 2,531 | 1.049 | 1 row |
 
-**Steps:** drag **0.55 → 0.60** or type in **#threshold-exact** (same snap-to-grid preview) — top KPIs and **Latest signals** preview on the desk; the **held-out final month** panel stays on **committed** τ until you **Update simulation**. Red hint under the button: *Update simulation applies changes.* Click **Update** to apply to the system (Ops, Recent runs). Each commit appends one **Recent runs** line. Trades should drop sharply; watch the signals table row count too.
+**Steps:** drag inside **0.55–0.60** or type in **#threshold-exact** (same snap-to-grid preview) — top KPIs and **Snapshot signals** preview the selection window; the **held-out final month** panel stays on the **frozen** τ. Red hint under the button: *Update simulation applies changes.* Click **Update** to record the preview in Ops and Recent runs. That click does not move the hold-out. Each record appends one **Recent runs** line. Trades should drop as the cutoff rises; watch the signals table row count too.
 
 ## 1b. Held-out final month (v1.01 — does not follow slider)
 
@@ -40,7 +40,7 @@ Weak effect on P&L (heuristic fee factor). Do not expect large KPI jumps; use th
 
 ## 4. Ticker filter
 
-Substring filter on the **Latest signals** table only (client-side). Does not change KPIs or Ops. After **Update** at 0.55, try `RELIANCE`, then `ZZZZ` for an empty table.
+Substring filter on the **Snapshot signals** table only (client-side). Does not change KPIs or Ops. After **Update** at the frozen threshold, try `RELIANCE`, then `ZZZZ` for an empty table.
 
 ## 5. Ops + Grafana (prove server activity)
 

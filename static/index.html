@@ -27,7 +27,7 @@
               <span class="product-version" aria-label="Desk UI version">v1.01</span>
             </h1>
             <p class="tagline">
-              Configure a probability rule, run the vector simulation view, and inspect latest model signals.
+              Configure a probability rule, run the vector simulation view, and inspect snapshot signals from the export.
             </p>
             <p class="run-meta" id="run-meta">Loading…</p>
             <span class="badge-preview" id="preview-badge">UI preview</span>
@@ -59,7 +59,9 @@
             </div>
             <p class="field-hint field-hint-tight" id="committed-threshold-note" hidden></p>
             <p class="field-hint">
-              Drag the slider or type a value (preview snaps to the nearest exported grid point).
+              Band 0.55–0.60 is the lecture rule 0.55 and its neighbor cutoffs.
+              The frozen threshold is the best selection-window CAGR in that band.
+              Drag or type to preview (snaps to the nearest exported point).
               Click <strong>Update simulation</strong> for Ops and Recent runs.
             </p>
         </div>
@@ -87,7 +89,7 @@
         <main class="panel results" id="results">
           <h2>Simulation output</h2>
           <p class="sim-scope-hint" id="sim-scope-hint">
-            Preview — full test window (slider). Held-out final month is below (committed threshold only).
+            Preview — test dates through the selection cutoff. Held-out final month is below (frozen threshold only).
           </p>
           <div class="kpis" id="kpis"></div>
           <section class="holdout-panel" id="holdout-panel" hidden aria-label="Held-out final month">
@@ -100,7 +102,8 @@
             <ol class="run-history-list" id="run-history-list"></ol>
           </div>
           <div class="table-wrap">
-            <h2>Latest signals</h2>
+            <h2>Snapshot signals</h2>
+            <p class="sim-scope-hint">Last signal date in the selection window of this export. Not a live market feed.</p>
             <table>
               <thead>
                 <tr>
@@ -199,7 +202,7 @@
                   <td><button type="button" class="try-api" data-path="/v1/simulation" data-threshold="1">Try</button></td>
                 </tr>
                 <tr>
-                  <td class="meth">GET</td><td><code>/v1/signals/latest?threshold=</code></td><td>Latest signals</td>
+                  <td class="meth">GET</td><td><code>/v1/signals/latest?threshold=</code></td><td>Snapshot signals</td>
                   <td><button type="button" class="try-api" data-path="/v1/signals/latest" data-threshold="1">Try</button></td>
                 </tr>
                 <tr>

@@ -1,6 +1,6 @@
 {
   "product": "Signal Desk",
-  "generated_at": "2026-12-04T10:38:30+00:00",
+  "generated_at": "2026-12-17T09:46:32+00:00",
   "source": {
     "pipeline": "signal-desk/pipeline",
     "data_path_note": "Local parquet on E:; not stored in this repo"
@@ -9,28 +9,29 @@
     "trade_notional_usd": 100.0,
     "fee_rate": 0.002
   },
-  "default_threshold": 0.55,
-  "strategy": "pred_rf_0.55",
+  "default_threshold": 0.56,
+  "strategy": "pred_rf_0.56",
   "rows": 202292,
   "features": 216,
   "simulation": {
-    "pred_column": "pred_rf_0.55",
-    "test_trades": 6092,
-    "avg_trades_per_day": 8.068874172185431,
-    "q75_trades_per_day": 11.0,
-    "assumed_capital_usd": 33000.0,
-    "net_pnl_usd": 19183.647097762296,
-    "cagr_approx": 1.121385980210999
+    "pred_column": "pred_rf_0.56",
+    "test_trades": 4713,
+    "avg_trades_per_day": 7.25076923076923,
+    "q75_trades_per_day": 9.0,
+    "assumed_capital_usd": 27000.0,
+    "net_pnl_usd": 16027.251625444385,
+    "cagr_approx": 1.1250068881989086,
+    "window_years": 3.9561943874058865
   },
   "latest_signals": [
     {
-      "date": "2026-09-18",
-      "ticker": "RELIANCE.NS",
-      "ticker_type": "INDIA"
+      "date": "2026-08-24",
+      "ticker": "CDI.PA",
+      "ticker_type": "EU"
     },
     {
-      "date": "2026-09-18",
-      "ticker": "SBIN.NS",
+      "date": "2026-08-24",
+      "ticker": "HINDUNILVR.NS",
       "ticker_type": "INDIA"
     }
   ],
@@ -40,22 +41,18 @@
       "pred_column": "pred_rf_0.55",
       "simulation": {
         "pred_column": "pred_rf_0.55",
-        "test_trades": 6092,
-        "avg_trades_per_day": 8.068874172185431,
+        "test_trades": 6038,
+        "avg_trades_per_day": 8.10469798657718,
         "q75_trades_per_day": 11.0,
         "assumed_capital_usd": 33000.0,
-        "net_pnl_usd": 19183.647097762296,
-        "cagr_approx": 1.121385980210999
+        "net_pnl_usd": 19194.447097762302,
+        "cagr_approx": 1.1228681438681556,
+        "window_years": 3.9561943874058865
       },
       "latest_signals": [
         {
-          "date": "2026-09-18",
-          "ticker": "RELIANCE.NS",
-          "ticker_type": "INDIA"
-        },
-        {
-          "date": "2026-09-18",
-          "ticker": "SBIN.NS",
+          "date": "2026-08-31",
+          "ticker": "BHARTIARTL.NS",
           "ticker_type": "INDIA"
         }
       ]
@@ -65,22 +62,23 @@
       "pred_column": "pred_rf_0.56",
       "simulation": {
         "pred_column": "pred_rf_0.56",
-        "test_trades": 4750,
-        "avg_trades_per_day": 7.218844984802431,
+        "test_trades": 4713,
+        "avg_trades_per_day": 7.25076923076923,
         "q75_trades_per_day": 9.0,
         "assumed_capital_usd": 27000.0,
-        "net_pnl_usd": 16019.851625444386,
-        "cagr_approx": 1.1235083022152184
+        "net_pnl_usd": 16027.251625444385,
+        "cagr_approx": 1.1250068881989086,
+        "window_years": 3.9561943874058865
       },
       "latest_signals": [
         {
-          "date": "2026-09-17",
-          "ticker": "RELIANCE.NS",
-          "ticker_type": "INDIA"
+          "date": "2026-08-24",
+          "ticker": "CDI.PA",
+          "ticker_type": "EU"
         },
         {
-          "date": "2026-09-17",
-          "ticker": "SBIN.NS",
+          "date": "2026-08-24",
+          "ticker": "HINDUNILVR.NS",
           "ticker_type": "INDIA"
         }
       ]
@@ -90,22 +88,18 @@
       "pred_column": "pred_rf_0.57",
       "simulation": {
         "pred_column": "pred_rf_0.57",
-        "test_trades": 3688,
-        "avg_trades_per_day": 6.539007092198582,
+        "test_trades": 3669,
+        "avg_trades_per_day": 6.56350626118068,
         "q75_trades_per_day": 9.0,
         "assumed_capital_usd": 27000.0,
-        "net_pnl_usd": 12810.281991261834,
-        "cagr_approx": 1.101939808058795
+        "net_pnl_usd": 12814.081991261835,
+        "cagr_approx": 1.1031514757351237,
+        "window_years": 3.9561943874058865
       },
       "latest_signals": [
         {
-          "date": "2026-09-17",
-          "ticker": "RELIANCE.NS",
-          "ticker_type": "INDIA"
-        },
-        {
-          "date": "2026-09-17",
-          "ticker": "SBIN.NS",
+          "date": "2026-08-24",
+          "ticker": "HINDUNILVR.NS",
           "ticker_type": "INDIA"
         }
       ]
@@ -115,21 +109,17 @@
       "pred_column": "pred_rf_0.58",
       "simulation": {
         "pred_column": "pred_rf_0.58",
-        "test_trades": 2824,
-        "avg_trades_per_day": 5.957805907172996,
+        "test_trades": 2809,
+        "avg_trades_per_day": 5.976595744680851,
         "q75_trades_per_day": 8.0,
         "assumed_capital_usd": 24000.0,
-        "net_pnl_usd": 10448.730938574756,
-        "cagr_approx": 1.0945623271830949
+        "net_pnl_usd": 10451.730938574756,
+        "cagr_approx": 1.0956820649518122,
+        "window_years": 3.9561943874058865
       },
       "latest_signals": [
         {
-          "date": "2026-09-17",
-          "ticker": "RELIANCE.NS",
-          "ticker_type": "INDIA"
-        },
-        {
-          "date": "2026-09-17",
+          "date": "2026-08-20",
           "ticker": "SBIN.NS",
           "ticker_type": "INDIA"
         }
@@ -140,17 +130,18 @@
       "pred_column": "pred_rf_0.59",
       "simulation": {
         "pred_column": "pred_rf_0.59",
-        "test_trades": 2121,
-        "avg_trades_per_day": 5.438461538461539,
+        "test_trades": 2112,
+        "avg_trades_per_day": 5.443298969072165,
         "q75_trades_per_day": 7.0,
         "assumed_capital_usd": 21000.0,
-        "net_pnl_usd": 8049.367117984771,
-        "cagr_approx": 1.084499472456555
+        "net_pnl_usd": 8051.167117984771,
+        "cagr_approx": 1.0854910067371226,
+        "window_years": 3.9561943874058865
       },
       "latest_signals": [
         {
-          "date": "2026-09-08",
-          "ticker": "HINDUNILVR.NS",
+          "date": "2026-08-20",
+          "ticker": "SBIN.NS",
           "ticker_type": "INDIA"
         }
       ]
@@ -160,62 +151,54 @@
       "pred_column": "pred_rf_0.60",
       "simulation": {
         "pred_column": "pred_rf_0.60",
-        "test_trades": 1516,
-        "avg_trades_per_day": 4.858974358974359,
+        "test_trades": 1510,
+        "avg_trades_per_day": 4.855305466237942,
         "q75_trades_per_day": 7.0,
         "assumed_capital_usd": 21000.0,
-        "net_pnl_usd": 5995.452774723689,
-        "cagr_approx": 1.0647994798323757
+        "net_pnl_usd": 5996.652774723688,
+        "cagr_approx": 1.0655519727877056,
+        "window_years": 3.9561943874058865
       },
       "latest_signals": [
         {
-          "date": "2026-09-07",
-          "ticker": "BHARTIARTL.NS",
-          "ticker_type": "INDIA"
-        },
-        {
-          "date": "2026-09-07",
-          "ticker": "CDI.PA",
-          "ticker_type": "EU"
-        },
-        {
-          "date": "2026-09-07",
-          "ticker": "HINDUNILVR.NS",
-          "ticker_type": "INDIA"
-        },
-        {
-          "date": "2026-09-07",
-          "ticker": "ITC.NS",
-          "ticker_type": "INDIA"
-        },
-        {
-          "date": "2026-09-07",
-          "ticker": "MC.PA",
-          "ticker_type": "EU"
-        },
-        {
-          "date": "2026-09-07",
-          "ticker": "RMS.PA",
-          "ticker_type": "EU"
+          "date": "2026-07-27",
+          "ticker": "BRK-B",
+          "ticker_type": "US"
         }
       ]
     }
   ],
   "selection_cutoff_date": "2026-08-31",
+  "threshold_selection": {
+    "band": [
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6
+    ],
+    "band_reason": "Module 4 lecture rule is 0.55. The desk searches only the neighboring cutoffs 0.55\u20130.60, not a wider sweep.",
+    "rule": "On test dates through selection_cutoff_date, pick the highest CAGR. Ties: closer to 0.55, then the lower cutoff. The held-out month is not used.",
+    "window_start": "2022-09-16",
+    "window_end": "2026-08-31",
+    "chosen_threshold": 0.56,
+    "chosen_cagr_approx": 1.1250068881989086
+  },
   "holdout_final_month": {
-    "committed_threshold": 0.55,
-    "pred_column": "pred_rf_0.55",
+    "committed_threshold": 0.56,
+    "pred_column": "pred_rf_0.56",
     "selection_cutoff_date": "2026-08-31",
     "holdout_start_date": "2026-09-01",
     "holdout_end_date": "2026-09-18",
     "strategy": {
-      "pred_column": "pred_rf_0.55",
-      "test_trades": 54,
-      "avg_trades_per_day": 5.4,
-      "q75_trades_per_day": 9.5,
-      "assumed_capital_usd": 28500.0,
-      "net_pnl_usd": -10.799999999999995,
-      "cagr_approx": 0.9918897284512814,
+      "pred_column": "pred_rf_0.56",
+      "test_trades": 37,
+      "avg_trades_per_day": 4.625,
+      "q75_trades_per_day": 7.5,
+      "assumed_capital_usd": 22500.0,
+      "net_pnl_usd": -7.400000000000001,
+      "cagr_approx": 0.992957478826014,
       "window_years": 0.04654346338124572
     },
     "passive": {
@@ -227,10 +210,12 @@
       "window_years": 0.04654346338124572
     },
     "strategy_beat_passive_cagr": true,
-    "note": "Held-out metrics use committed_threshold only; threshold_grid slider previews use the full test window."
+    "note": "Held-out metrics use the threshold frozen on the selection window. Slider previews use test dates through selection_cutoff_date only."
   },
   "threshold_grid_scope": {
-    "label": "full_test_preview",
-    "note": "Slider explores these KPIs; not the held-out final month."
+    "label": "selection_window_preview",
+    "window_start": "2022-09-16",
+    "window_end": "2026-08-31",
+    "note": "Slider KPIs use test dates through selection_cutoff_date. The held-out final month is excluded."
   }
 }

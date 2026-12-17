@@ -22,7 +22,7 @@ Replace example `cd …` paths with your own clone root. Relative paths (`app/`,
 
 **2026-11 — desk preview vs system commit**
 
-- Dragging threshold, notional, or fee **previews** KPIs and **Latest signals** from `GET /v1/threshold-grid` (including per-cutoff `latest_signals` when the artifact includes them).
+- Dragging threshold, notional, or fee **previews** KPIs and **Snapshot signals** from `GET /v1/threshold-grid` (selection window; per-cutoff `latest_signals` when the artifact includes them).
 - **Update simulation** is the only path that hits simulation API for history, refreshes Inspector, and drives **Ops → Grafana** from live audit rows.
 - Red hint under the button when controls diverge from the last commit: *Update simulation applies changes.*
 
@@ -33,7 +33,7 @@ Replace example `cd …` paths with your own clone root. Relative paths (`app/`,
 - **In-app Grafana tab vs hosted Grafana:** one Docker service, dashboard fed by in-process audit (`/ops/board`). Trade-off: not a full Grafana deployment with external datasources.
 - **Six-point threshold grid only:** slider/typed τ snaps to nearest artifact row; between-grid moves look flat until the nearest cutoff changes. Trade-off: simpler demo — use **0.55 vs 0.60** for obvious deltas.
 - **Hold-out vs preview split:** final-month metrics stay on committed τ in JSON; trade-off: honest hold-out without re-fitting on each drag.
-- **Ticker filter client-side:** filters **Latest signals** only; KPIs and Ops unchanged. Trade-off: filter does not call the API.
+- **Ticker filter client-side:** filters **Snapshot signals** only; KPIs and Ops unchanged. Trade-off: filter does not call the API.
 
 ## Artifact-backed demos
 

@@ -50,13 +50,13 @@ flowchart TD
     style Render fill:#0a0e12,color:#d8dce3,stroke:#d4a24c
 ```
 
-**Request path (short):** drag or type τ → client preview from **full-test** grid → **Update simulation** → `GET /v1/simulation` + `GET /v1/signals/latest`. Held-out block from `GET /v1/holdout` (committed τ only). Ops **Grafana** tab → in-process audit (`/ops/board`), not a separate Grafana server on Render.
+**Request path (short):** drag or type τ → client preview from the **selection-window** grid → **Update simulation** → `GET /v1/simulation` + `GET /v1/signals/latest`. Held-out block from `GET /v1/holdout` (frozen τ only). Ops **Grafana** tab → in-process audit (`/ops/board`), not a separate Grafana server on Render.
 
 ---
 
 ## Screenshots — how to read the desk
 
-Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out final month** does **not** move with the slider. **Update simulation** applies to the **system** (Ops, Recent runs). Red hint under the button: *Update simulation applies changes.*
+Dragging or typing previews the **desk** (top KPIs + Snapshot signals) on test dates through the selection cutoff. **Held-out final month** does **not** move with the slider. **Update simulation** records the preview in Ops and Recent runs. Red hint under the button: *Update simulation applies changes.*
 
 ### Desk (numbered)
 
@@ -69,11 +69,11 @@ Dragging or typing previews the **desk** (top KPIs + Latest signals). **Held-out
 | 1 | Hero **v1.01** + run-meta | Title + **v1.01** badge; artifact `strategy` / `generated_at` |
 | 2 | Probability threshold | Slider + **#threshold-exact**; **0.55–0.60** grid; preview snaps to nearest exported row |
 | 3 | Trade size (USD) | Preview P&L scaling (+ fee in column) |
-| 3b | Ticker filter | Filters **Latest signals** rows only (no Ops/API) |
+| 3b | Ticker filter | Filters **Snapshot signals** rows only (no Ops/API) |
 | 4 | Update simulation / Reset | API commit; may append **Recent runs** live (not in gallery) |
-| 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **full test** window only |
+| 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **selection window** through the cutoff |
 | 5b | Held-out final month | `#holdout-panel` — **6 tiles**, committed τ vs passive; dates in `#holdout-meta` |
-| 6 | Latest signals | Rows for active (preview) threshold |
+| 6 | Snapshot signals | Last signal date in the selection window for the active preview |
 | 7 | Ops | Inspector · Log · API · Grafana |
 
 Plain capture (no numbers): [desk-after-update.png](./images/desk/desk-after-update.png) — **capture v1.01**.

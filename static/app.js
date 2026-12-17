@@ -591,6 +591,10 @@ async function loadFromApi() {
     }));
   }
   if (gridRes.defaults) state.defaults = gridRes.defaults;
+  if (gridRes.default_threshold != null) {
+    state.defaultThreshold = Number(gridRes.default_threshold);
+  }
+  if (gridRes.threshold_selection) state.thresholdSelection = gridRes.threshold_selection;
   if (gridRes.selection_cutoff_date) {
     state.selectionCutoff = gridRes.selection_cutoff_date;
   }
@@ -794,15 +798,15 @@ function renderCommittedThresholdNote() {
     return;
   }
   el.hidden = false;
-  el.textContent = `Hold-out panel uses committed τ ${Number(h.committed_threshold).toFixed(2)} only — not your slider preview.`;
+  el.textContent = `Hold-out panel uses frozen τ ${Number(h.committed_threshold).toFixed(2)} from the selection window — not your slider preview.`;
 }
 
 function updateSimScopeHint() {
   const el = document.getElementById("sim-scope-hint");
   if (!el) return;
   const cutoff = state.selectionCutoff || state.holdout?.selection_cutoff_date;
-  const cutoffBit = cutoff ? ` Selection cutoff ${cutoff}.` : "";
-  el.textContent = `Preview — full test window (slider or typed τ).${cutoffBit} Held-out final month below uses the committed threshold only.`;
+  const through = cutoff ? `through ${cutoff}` : "through the selection cutoff";
+  el.textContent = `Preview — test dates ${through} (band 0.55–0.60). Held-out final month below uses the frozen threshold only.`;
 }
 
 function clampThreshold(value) {
@@ -898,12 +902,20 @@ function syncThresholdLabel() {
   if (slider) setThresholdValue(slider.value);
 }
 
-function defaultDeskControls() {
+function frozenThreshold() {
+  if (state.defaultThreshold != null && !Number.isNaN(Number(state.defaultThreshold))) {
+    return Number(state.defaultThreshold);
+  }
   const grid = state.thresholdGrid.length ? state.thresholdGrid : MOCK_GRID;
-  const thr =
+  return (
     grid.find((r) => r.threshold === 0.55)?.threshold ??
     grid[0]?.threshold ??
-    0.55;
+    0.55
+  );
+}
+
+function defaultDeskControls() {
+  const thr = frozenThreshold();
   return {
     threshold: thr,
     notional: state.defaults.trade_notional_usd || 100,
@@ -1186,10 +1198,7 @@ async function init() {
     document.getElementById("preview-badge").textContent = "UI preview (mock data)";
     document.getElementById("run-meta").textContent = "Offline preview — start API for live artifact";
   }
-  const def =
-    state.artifactGrid.find((r) => r.threshold === 0.55)?.threshold ??
-    state.thresholdGrid[0]?.threshold ??
-    0.55;
+  const def = frozenThreshold();
   applyThresholdSliderBounds();
   setThresholdValue(def);
   await runSimulation();

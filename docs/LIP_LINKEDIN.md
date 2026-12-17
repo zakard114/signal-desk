@@ -42,6 +42,6 @@ SMA 캡스톤(랜덤포레스트 + 벡터 시뮬) 제출 후, LiP용으로 **Sig
 ## README screenshots (optional)
 
 1. Home: threshold + simulation KPIs (`http://127.0.0.1:8080/` or Render `/`)
-2. Latest signals table after **Update simulation**
+2. Snapshot signals table after **Update simulation**
 
 Save under `docs/images/` and link from root `README.md` when ready.

@@ -149,7 +149,7 @@ def build_holdout_final_month_block(
         "passive": passive,
         "strategy_beat_passive_cagr": strategy_beat_passive_cagr,
         "note": (
-            "Held-out metrics use committed_threshold only; "
-            "threshold_grid slider previews use the full test window."
+            "Held-out metrics use the threshold frozen on the selection window. "
+            "Slider previews use test dates through selection_cutoff_date only."
         ),
     }

@@ -22,9 +22,9 @@ Desk + **Ops** (Inspector · Log · API · in-app Grafana tab) on one host. No s
 
 **Signal Desk — show the signal, commit on purpose.**
 
-Reviewers need to see how a **probability threshold** changes trades, P&L, and latest model signals **without** re-running training in the cloud. This app reads a **frozen artifact** (`artifacts/latest.json`) and exposes:
+Reviewers need to see how a **probability threshold** changes trades, P&L, and snapshot signals **without** re-running training in the cloud. This app reads a **frozen artifact** (`artifacts/latest.json`) and exposes:
 
-- A **desk** where slider or **typed τ** **previews** full-test KPIs and signals (nearest grid point); **held-out final month** stays on **committed** τ only.
+- A **desk** where slider or **typed τ** **previews** selection-window KPIs and signals (test dates through the cutoff, nearest grid point). The band is **0.55–0.60** (lecture rule 0.55 and neighbors). The frozen τ is the best CAGR in that window. The **held-out final month** stays on that frozen τ only.
 - **Update simulation** to commit the threshold to the API, **Recent runs**, and **Ops** audit charts.
 - Same-origin **Ops** for inspection, session log, route **Try**, and `GET /ops/board`.
 
@@ -82,7 +82,7 @@ Per [course project rules](https://github.com/DataTalksClub/stock-markets-analyt
 
 ## Status
 
-**Portfolio-ready (Desk v1.01)** — typed τ + slider preview, hold-out panel (committed τ vs passive), six-point full-test grid (**0.55–0.60**), `GET /v1/holdout`, Ops overlay with in-app Grafana board.
+**Portfolio-ready (Desk v1.01)** — typed τ + slider preview on the selection window, hold-out panel (frozen τ vs passive), six-point band **0.55–0.60**, `GET /v1/holdout`, Ops overlay with in-app Grafana board.
 
 **Public deploy:** `main` push → Docker rebuild on [Render](https://signal-desk-c3dx.onrender.com) ([`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md), [`render.yaml`](render.yaml)). Artifact refresh is **local export → commit → push → deploy** (not on Render).
 
@@ -92,7 +92,7 @@ Per [course project rules](https://github.com/DataTalksClub/stock-markets-analyt
 
 ## Quick demo
 
-**Example:** open the [live demo](https://signal-desk-c3dx.onrender.com), confirm **v1.01** beside the title, drag or type threshold **0.55 → 0.60** (preview KPIs; hold-out block unchanged), click **Update simulation**, then open **Ops → Grafana**.
+**Example:** open the [live demo](https://signal-desk-c3dx.onrender.com), confirm **v1.01** beside the title, drag or type inside **0.55–0.60** (selection-window preview; hold-out block stays on the frozen τ), click **Update simulation**, then open **Ops → Grafana**. The live URL matches after the next `main` deploy.
 
 Step-by-step scripts: [`docs/DEMO_WALKTHROUGH.md`](docs/DEMO_WALKTHROUGH.md).
 
@@ -102,7 +102,7 @@ Step-by-step scripts: [`docs/DEMO_WALKTHROUGH.md`](docs/DEMO_WALKTHROUGH.md).
 
 ## Features
 
-- **Web (v1.01):** threshold slider + numeric τ, full-test preview KPIs, **held-out final month** panel (committed τ vs passive), latest signals, ticker filter (**Latest signals** only)
+- **Web (v1.01):** threshold slider + numeric τ, selection-window preview KPIs, **held-out final month** panel (frozen τ vs passive), snapshot signals, ticker filter (**Snapshot signals** only)
 - **API:** `/v1/threshold-grid`, `/v1/holdout`, `/v1/simulation?threshold=`, `/v1/signals/latest?threshold=`, `/health`, `/v1/meta`
 - **Ops:** in-browser overlay — **Inspector · Log · API · Grafana** tab; `GET /ops/board` (audit + rate/latency charts in-process)
 
@@ -145,7 +145,7 @@ Optional Windows cache paths: [`docs/NOTES.md#paths-and-clone-roots`](docs/NOTES
 
 **Live path (infographic):** User → Render FastAPI → `static/` desk + Ops overlay → `GET /v1/*` and `GET /ops/board` → read `artifacts/latest.json` baked into the image. No separate Grafana server on Render.
 
-**Request path (short):** drag or type τ → client preview from **full-test** grid → **Update simulation** → `GET /v1/simulation` + `GET /v1/signals/latest` · hold-out block from `GET /v1/holdout` (fixed committed τ) · Ops **Grafana** tab polls `GET /ops/board`.
+**Request path (short):** drag or type τ → client preview from the **selection-window** grid → **Update simulation** → `GET /v1/simulation` + `GET /v1/signals/latest` · hold-out block from `GET /v1/holdout` (frozen τ) · Ops **Grafana** tab polls `GET /ops/board`.
 
 Technical graph (compact — left-to-right):
 
@@ -196,18 +196,18 @@ https://signal-desk-c3dx.onrender.com
 
 ![Desk — numbered callouts (capture v1.01, callouts fd54580)](docs/images/desk/desk-gallery-v101.png)
 
-> Gallery **capture v1.01** (manual desk screenshot **1360×1087**, 2026-12-06). Numbered callouts **1–7** and **5b** only — **Recent runs** (session list after **Update simulation**) is not in this frame. Older **capture v1** (2026-11) was slider-only with no hold-out panel.
+> Gallery **capture v1.01** (manual desk screenshot **1360×1087**, 2026-12-06). Numbered callouts **1–7** and **5b** only — **Recent runs** (session list after **Update simulation**) is not in this frame. That frame is the earlier full-test export. The live desk now previews the selection window and labels the table **Snapshot signals**. Older **capture v1** (2026-11) was slider-only with no hold-out panel.
 
 | # | UI element | What it does |
 |---|------------|--------------|
 | 1 | Hero **v1.01** + run-meta | Title with **v1.01** badge beside text; `pred_rf_*` + `generated_at`; **Live · N thresholds** |
 | 2 | Probability threshold | Slider + **typed τ** (`#threshold-exact`); **0.55–0.60** grid preview snaps to nearest row |
 | 3 | Trade size (USD) | Scales preview P&L/capital (with fee field in the same column) |
-| 3b | Ticker filter | **Latest signals** rows only (no Ops/API change) |
-| 4 | Update simulation / Reset | Commits threshold; may append **Recent runs** in the live app (not shown in gallery) |
-| 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **full test** window; does not move hold-out |
-| 5b | Held-out final month | **Six tiles**: strategy vs passive CAGR/P&L, beats passive, hold-out trades — **committed τ only** |
-| 6 | Latest signals | Signal rows for the active (preview) threshold |
+| 3b | Ticker filter | **Snapshot signals** rows only (no Ops/API change) |
+| 4 | Update simulation / Reset | Records the preview in Ops and Recent runs; does not move hold-out |
+| 5 | Preview KPIs | `#sim-scope-hint` + `#kpis` — **selection window** through the cutoff; does not move hold-out |
+| 5b | Held-out final month | **Six tiles**: strategy vs passive CAGR/P&L, beats passive, hold-out trades — **frozen τ only** |
+| 6 | Snapshot signals | Last signal date in the selection window for the active preview. Not a live feed |
 | 7 | Ops | Inspector · Log · API · Grafana in the same window |
 
 Markers **1–7** and **5b** match [`marker_coords.json`](docs/images/desk/marker_coords.json). Regenerate: capture `desk-after-update.png` → edit coords → `ops/annotate_desk_preview.py`.

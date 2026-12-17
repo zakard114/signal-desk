@@ -76,6 +76,7 @@ def holdout_final_month():
     return {
         "selection_cutoff_date": data.get("selection_cutoff_date") or block.get("selection_cutoff_date"),
         "default_threshold": data.get("default_threshold", 0.55),
+        "threshold_selection": data.get("threshold_selection"),
         "holdout_final_month": block,
         "threshold_grid_scope": data.get("threshold_grid_scope"),
     }
@@ -92,6 +93,7 @@ def threshold_grid():
         "default_threshold": data.get("default_threshold", 0.55),
         "defaults": data.get("defaults", {}),
         "selection_cutoff_date": data.get("selection_cutoff_date"),
+        "threshold_selection": data.get("threshold_selection"),
         "threshold_grid_scope": data.get("threshold_grid_scope"),
         "grid": [
             {
