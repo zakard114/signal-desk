@@ -979,7 +979,21 @@ function refreshInspector() {
   set("insp-signals", String(state.lastSignalCount));
   set("insp-artifact", health?.artifact ? "on disk in image" : "—");
   set("insp-generated", state.meta.generated_at || "—");
-  set("insp-source", state.meta.source || "—");
+  set("insp-source", formatMetaSource(state.meta.source));
+}
+
+function formatMetaSource(source) {
+  if (source == null || source === "") return "—";
+  if (typeof source === "string") return source;
+  if (typeof source === "object") {
+    if (typeof source.pipeline === "string") return source.pipeline;
+    try {
+      return JSON.stringify(source);
+    } catch {
+      return "—";
+    }
+  }
+  return String(source);
 }
 
 function refreshOpsLog() {

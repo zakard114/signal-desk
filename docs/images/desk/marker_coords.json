@@ -1,7 +1,7 @@
 {
-  "source_capture": "1360x1087",
+  "source_capture": "1400x1123",
   "coord_mode": "viewport_px",
-  "capture_baseline": "v1.01 (2026-12-06) — tuned to manual PNG (not live DOM)",
+  "capture_baseline": "v1.02 (2026-12-27) — live Render capture; coords nudged from v1.01",
   "note": "Manual nudge on desk-after-update.png: #1 fixed; #2–#6,5b +30px up; #7 +22px down vs prior.",
   "markers": [
     { "label": "1", "dom_x": 380, "dom_y": 92, "target": "Hero Signal Desk + v1.01 badge + run-meta band" },
@@ -11,7 +11,7 @@
     { "label": "4", "dom_x": 245, "dom_y": 747, "target": "Update simulation #btn-run" },
     { "label": "5", "dom_x": 593, "dom_y": 399, "target": "Preview KPIs #kpis (first tile)" },
     { "label": "5b", "dom_x": 850, "dom_y": 538, "target": "Held-out final month #holdout-panel" },
-    { "label": "6", "dom_x": 850, "dom_y": 816, "target": "Latest signals table (first row)" },
+    { "label": "6", "dom_x": 850, "dom_y": 816, "target": "Snapshot signals table (first row)" },
     { "label": "7", "dom_x": 1308, "dom_y": 62, "target": "Ops #open-ops (beside label, not on text)" }
   ]
 }
